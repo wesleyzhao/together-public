@@ -1,5 +1,24 @@
 import Foundation
 
+// Inputs and saved values are fingerprints. A pending invitation binds the
+// account and zone owner, but its recipient can still be canceled or replaced.
+func nextAlbumBinding(_ saved: [String: String], account: String, owner: String,
+                      accepted: Bool, participant: String?, partner: String?) -> [String: String]? {
+    var pair = ["account": account, "owner": owner]
+    if accepted {
+        guard let participant, !participant.isEmpty else { return nil }
+        pair["participant"] = participant
+        // CloudKit can omit the partner's user record ID on a later fetch.
+        pair["partner"] = partner ?? saved["partner"]
+    } else {
+        // An invitation cannot reset an earlier accepted pairing.
+        pair["participant"] = saved["participant"]
+        pair["partner"] = saved["partner"]
+    }
+    for (field, value) in saved where pair[field] != value { return nil }
+    return pair
+}
+
 // Older clients reordered the six members of a space post after reloading
 // its outbox. CloudKit may already have committed the first attempt.
 func matchesPostRetry(_ saved: String, _ pending: String) -> Bool {

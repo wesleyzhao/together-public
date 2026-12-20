@@ -1,4 +1,12 @@
-import { Suspense, useEffect, useRef, useState, type PointerEvent } from 'react'
+import {
+  Component,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+  type ReactNode,
+} from 'react'
 import { feedback } from './feedback'
 import type { Practice, SessionStorage } from './practice'
 import {
@@ -16,7 +24,7 @@ import {
   LayoutGrid,
   Settings2,
 } from 'lucide-react'
-import { Modal } from './ui'
+import { Empty, Modal } from './ui'
 import { native, type Library } from './library'
 import { spaceProps } from './spaces'
 import type { Social } from './social'
@@ -246,6 +254,29 @@ export function Switcher({
   )
 }
 
+class ModuleBoundary extends Component<{ title: string; open: () => void; children: ReactNode }> {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children
+    // React.lazy caches a rejected import for the lifetime of this page.
+    return (
+      <div role="alert">
+        <Empty icon={<LayoutGrid aria-hidden />} title={`Couldn’t open ${this.props.title}`}>
+          Reopen Together to try again.
+          <button className="primary" onClick={this.props.open}>
+            Choose another app
+          </button>
+        </Empty>
+      </div>
+    )
+  }
+}
+
 export function SpacePage({
   space,
   select,
@@ -316,15 +347,21 @@ export function SpacePage({
             {social.error}
           </p>
         )}
-        <Suspense fallback={<p className="space-status">Opening {title}…</p>}>
-          {(!post || social.spacesReady) && (
-            <View
-              storage={props.storage}
-              onUnsavedChange={props.onUnsavedChange}
-              {...spaceProps(space, library, social, props.day)}
-            />
-          )}
-        </Suspense>
+        <ModuleBoundary
+          key={JSON.stringify([space, library.album.id, library.viewer])}
+          title={title}
+          open={open}
+        >
+          <Suspense fallback={<p className="space-status">Opening {title}…</p>}>
+            {(!post || social.spacesReady) && (
+              <View
+                storage={props.storage}
+                onUnsavedChange={props.onUnsavedChange}
+                {...spaceProps(space, library, social, props.day)}
+              />
+            )}
+          </Suspense>
+        </ModuleBoundary>
       </main>
       {profiles && <ProfilePicker library={library} update={update} close={() => setProfiles(false)} />}
     </div>

@@ -1,19 +1,10 @@
+import { pairsByDay, type Slots } from '../pairs'
+
 type DailyEntry = { space: string; day: string; author: 0 | 1; text: string; at: number }
-export type Pair = [DailyEntry?, DailyEntry?]
+export type Pair = Slots<DailyEntry>
 
 export function dailyPairs(entries: readonly DailyEntry[], day: string) {
-  const days = new Map<string, Pair>()
-  for (const entry of entries) {
-    if (entry.space !== 'daily' || entry.day > day) continue
-    const pair = days.get(entry.day) ?? []
-    pair[entry.author] = entry
-    days.set(entry.day, pair)
-  }
-  const today: Pair = days.get(day) ?? []
-  const history = [...days]
-    .filter(([date, pair]) => date !== day && pair[0] && pair[1])
-    .sort(([a], [b]) => b.localeCompare(a))
-  return { today, history }
+  return pairsByDay(entries, 'daily', day)
 }
 
 // Center-crop to the same portrait frame shown in the preview.

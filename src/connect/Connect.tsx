@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, Heart, Hourglass, LockKeyhole } from 'lucide-react'
+import { ChevronDown, Heart, Hourglass, Users } from 'lucide-react'
 import { native } from '../library'
 import { feedback } from '../feedback'
 import type { SpaceProps } from '../spaces'
@@ -70,7 +70,7 @@ function Compose({
       ? 'Sample answers stay here until you connect an album or reset the sample.'
       : native
         ? 'Your answer stays in shared history and syncs with your current or future iCloud partner.'
-        : 'Answers stay in this browser. Switch profiles to try both sides.'
+        : 'Answers stay in this browser.'
   async function share(panel: HTMLElement | null) {
     if (!answer || sending) return
     setSending(true)
@@ -96,7 +96,7 @@ function Compose({
         }}
       >
         <div className={'connect-hint' + (ready ? ' ready' : '')}>
-          <LockKeyhole size={15} aria-hidden="true" />
+          <Users size={15} aria-hidden="true" />
           <span>
             {ready
               ? 'Answer to reveal ' + partner + '’s reply'
@@ -125,7 +125,7 @@ function Compose({
           <Heart size={18} aria-hidden="true" />
           {sending ? 'Saving…' : 'Share answer'}
         </button>
-        <small>{disclosure}</small>
+        <small>{disclosure} Anyone on this device can switch profiles and read either answer.</small>
       </form>
     </>
   )

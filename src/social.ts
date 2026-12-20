@@ -316,7 +316,7 @@ export function openSocial(
     const ready = new Set(outbox().map((event) => event.id))
     const entries = pending.flatMap((event, i) => (ready.has(event.id) ? [wire(event, hashes[i]!)] : []))
     if (journal) entries.push(...journal.outbox())
-    const knownSpaces = journal?.entries().map((e) => e.id)
+    const knownSpaces = journal?.knownIds()
     const result = await cloud.sync({ room: room!, entries, knownSpaces })
     if (current !== generation) return
     if (
@@ -439,10 +439,12 @@ export function openSocial(
     const seen = (id: string) => data.seen[viewer].includes(id)
     const newest = feed.activity.find((event) => event.author !== viewer)?.at ?? 0
     const unread = newest > (data.activityReadAt?.[viewer] ?? 0)
-    const pendingPosts = journal?.pending() ?? 0
+    const deferredPosts = journal?.deferred() ?? 0
+    const pendingPosts = (journal?.pending() ?? 0) + deferredPosts
     return {
       unread,
       pendingPosts,
+      deferredPosts,
       pending: data.pending.length + pendingPosts,
       paused: data.pending.length - outbox().length,
       markActivityRead() {
@@ -608,7 +610,7 @@ export function useSocial(
   )
   const version = useSyncExternalStore(store.subscribe, store.snapshot)
   const social = useMemo(() => store.view(viewer), [store, viewer, version])
-  const pending = cloud && !social.unsaved ? social.pending - social.paused : 0
+  const pending = cloud && !social.unsaved ? social.pending - social.paused - social.deferredPosts : 0
   const photoIndex = store.photoIndex()
 
   useLayoutEffect(() => {

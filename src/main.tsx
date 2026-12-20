@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { useEffect, useRef, useState } from 'react'
 import { App as NativeApp } from '@capacitor/app'
 import { LoaderCircle, LockKeyhole, FileUp } from 'lucide-react'
+import { startClock } from './clock'
 import {
   cachedLibrary,
   forgetLibrary,
@@ -142,29 +143,18 @@ function Root() {
       }
     }
     void boot()
-    const resume = () => {
-      if (document.hidden) return
-      const current = latest.current
-      setNow(Date.now())
-      if (!practicing.current && current && Date.now() - current.updated >= 1_800_000) void refresh()
-    }
+    const { resume, stop } = startClock(
+      (now) => {
+        const current = latest.current
+        setNow(now)
+        if (!practicing.current && current && now - current.updated >= 1_800_000) void refresh()
+      },
+      () => document.hidden,
+    )
     document.addEventListener('visibilitychange', resume)
-    let timer: number
-    function schedule() {
-      const next = new Date()
-      next.setHours(4 * (Math.floor(next.getHours() / 4) + 1), 0, 0, 0)
-      timer = window.setTimeout(
-        () => {
-          resume()
-          schedule()
-        },
-        Math.max(100, next.getTime() - Date.now()),
-      )
-    }
-    schedule()
     const listener = native ? NativeApp.addListener('resume', resume) : undefined
     return () => {
-      window.clearTimeout(timer)
+      stop()
       document.removeEventListener('visibilitychange', resume)
       void listener?.then((h) => h.remove())
     }

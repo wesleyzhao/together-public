@@ -412,7 +412,8 @@ export function SettingsPanel({
                 ) : social.pending ? (
                   <>
                     {social.pending} {social.pending === 1 ? 'change' : 'changes'} awaiting iCloud.{' '}
-                    {social.pendingPosts} from Daily, Connect or Workouts.{' '}
+                    {social.pendingPosts} from shared apps.{' '}
+                    {social.deferredPosts > 0 && 'Some need a compatible app version to sync. '}
                     {social.paused > 0 && 'Reconnect removed albums to resume paused activity.'}
                   </>
                 ) : (
