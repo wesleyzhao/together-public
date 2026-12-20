@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="sky" x1=".92" y1=".04" x2=".14" y2="1">
+      <stop stop-color="#9424ce"/><stop stop-color="#f02f71" offset=".5"/><stop stop-color="#ff8552" offset="1"/>
+    </linearGradient>
+    <path id="heart" d="M512 764C430 703 241 566 241 421C241 254 435 216 512 343C589 216 783 254 783 421C783 566 594 703 512 764Z"/>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <g stroke-width="68" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <use xlink:href="#heart" stroke="#ffcf9d" transform="translate(104 49) rotate(13 512 512)"/>
+    <use xlink:href="#heart" stroke="#fff" transform="translate(-94 -42) rotate(-13 512 512)"/>
+    <path d="M512 764C430 703 241 566 241 421" stroke="#ffcf9d" transform="translate(104 49) rotate(13 512 512)"/>
+  </g>
+</svg>

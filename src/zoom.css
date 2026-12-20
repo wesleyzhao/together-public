@@ -1,0 +1,14 @@
+.photo-tap {
+  touch-action: pan-x pan-y;
+}
+.photo-zoom {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+.photo-zoom canvas {
+  position: absolute;
+  object-fit: cover;
+}

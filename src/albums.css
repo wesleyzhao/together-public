@@ -1,0 +1,201 @@
+.album-settings .setting-link,
+.album-settings .danger {
+  min-height: 44px;
+  margin: 0;
+}
+.album-settings .name-row button {
+  position: relative;
+}
+.album-settings .name-row button::before {
+  content: '';
+  position: absolute;
+  inset: -11px;
+}
+.album-heading,
+.album-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.album-heading {
+  justify-content: space-between;
+  margin-top: -9px;
+}
+.album-heading button {
+  gap: 4px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.album-row {
+  padding-block: 7px;
+}
+.album-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+.album-row div {
+  flex: 1;
+  min-width: 0;
+}
+.album-row strong {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.album-row button {
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  color: var(--gray);
+}
+.album-settings section p {
+  margin: 9px 0 2px;
+  font-size: 13px;
+}
+.welcome input[type='url'],
+.album-connect input {
+  -webkit-text-security: disc;
+}
+.album-connect button {
+  gap: 7px;
+}
+.album-remove h3 {
+  overflow-wrap: anywhere;
+}
+
+.appearance {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.appearance legend {
+  padding: 0;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.appearance > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3px;
+  background: var(--track);
+  border-radius: 14px;
+}
+.appearance label {
+  position: relative;
+  min-width: 0;
+  cursor: pointer;
+}
+.form-body .appearance input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  height: 100%;
+  padding: 0;
+  cursor: pointer;
+}
+.appearance span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  border-radius: 11px;
+  color: var(--gray);
+  font-size: 14px;
+  font-weight: 500;
+}
+.appearance input:checked + span {
+  background: var(--selection);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 4px #0002;
+}
+.appearance input:checked + span svg:not(.lucide-contrast) {
+  fill: currentColor;
+}
+.appearance input:focus-visible + span {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+@media (max-width: 350px) {
+  .appearance span {
+    gap: 4px;
+    font-size: 13px;
+  }
+}
+
+.cloud-check .setting-link {
+  min-height: 44px;
+  margin: 0;
+}
+.cloud-check > button:first-child {
+  margin-top: -14px;
+}
+.cloud-check .probe-mark {
+  display: block;
+  margin: 8px 0;
+  color: var(--blue);
+}
+.cloud-check h3 {
+  font-size: 23px;
+  letter-spacing: -0.6px;
+}
+.check-results {
+  background: var(--soft);
+  border-radius: 16px;
+  padding: 0 16px;
+  margin-bottom: 16px;
+}
+.check-results > div {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.check-results > div + div {
+  border-top: 1px solid var(--line);
+}
+.check-results small {
+  margin-top: 3px;
+  display: block;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.check-results svg {
+  width: 20px;
+  flex: none;
+  color: var(--gray);
+}
+.check-results .lucide-check {
+  color: #159c6a;
+  stroke-width: 3px;
+}
+.cloud-check summary,
+.probe-busy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cloud-check summary::after {
+  content: '+';
+  font-size: 19px;
+  margin-left: auto;
+}
+.cloud-check details[open] summary::after {
+  content: '−';
+}
+.cloud-check .danger {
+  min-height: 44px;
+}

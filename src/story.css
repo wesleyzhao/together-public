@@ -1,0 +1,268 @@
+.story-player {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #101010;
+  color: white;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.story-frame {
+  isolation: isolate;
+  transition:
+    transform 0.2s ease-out,
+    border-radius 0.2s;
+  position: relative;
+  width: min(100%, (100dvh - 48px) * 9 / 16);
+  height: calc(100% - 48px);
+  border-radius: 14px;
+  background: #171717;
+}
+
+.story-player button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+}
+
+.story-player button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+
+.story-picture,
+.story-background,
+.story-shade,
+.story-navigation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.story-background {
+  overflow: hidden;
+  opacity: 0.65;
+  z-index: -1;
+}
+
+.story-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(34px);
+  transform: scale(1.2);
+}
+
+.story-player img[hidden] {
+  display: none;
+}
+
+.story-picture {
+  object-fit: contain;
+  transition: opacity 0.18s;
+}
+
+.story-shade {
+  background: linear-gradient(#000b, transparent 24%, transparent 74%, #000b);
+}
+
+.story-navigation {
+  display: flex;
+  touch-action: none;
+}
+
+.story-navigation .story-step {
+  flex: 1;
+  height: 100%;
+  justify-content: end;
+  touch-action: none;
+}
+
+.story-navigation .story-step:first-child {
+  flex: 0 0 36%;
+  justify-content: start;
+}
+
+.story-step svg {
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #fffc;
+  color: #111;
+  transform: translateX(56px);
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.story-step:first-child svg {
+  transform: translateX(-56px);
+}
+.story-step:hover svg {
+  opacity: 1;
+}
+
+.story-top,
+.story-actions {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  right: 12px;
+}
+
+.story-top {
+  top: max(14px, env(safe-area-inset-top));
+}
+
+.story-progress {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.story-progress > div {
+  height: 3px;
+  flex: 1;
+  overflow: hidden;
+  background: #ffffff5e;
+  border-radius: 2px;
+}
+
+.story-progress span {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: white;
+}
+
+.story-heading,
+.story-actions {
+  display: flex;
+  align-items: center;
+}
+
+.story-heading > img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 10px 0 3px;
+}
+
+.story-heading > div {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+  font-size: 12px;
+  text-shadow: 0 1px 5px #0006;
+}
+
+.story-heading strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.story-index {
+  opacity: 0.8;
+}
+
+.story-actions {
+  bottom: max(20px, env(safe-area-inset-bottom));
+  gap: 10px;
+  padding-left: 4px;
+}
+
+.story-actions button:first-child {
+  flex: 1;
+  border: 1px solid #fffd;
+  background: #0002;
+  border-radius: 24px;
+  justify-content: start;
+  padding-left: 16px;
+  font-size: 15px;
+}
+
+.story-actions button[aria-pressed='true'] {
+  color: #ff344e;
+}
+.story-actions button:active svg {
+  transform: scale(1.18);
+}
+
+.story-spinner,
+.story-error {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+.story-spinner {
+  pointer-events: none;
+  animation: story-spin 0.9s linear infinite;
+}
+
+@keyframes story-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.story-error {
+  height: max-content;
+  width: max-content;
+  text-align: center;
+  font-size: 15px;
+}
+
+.story-error button {
+  width: 100%;
+  font-weight: 650;
+  text-decoration: underline;
+}
+
+@media (max-width: 700px), (max-height: 560px), (max-aspect-ratio: 3/4) {
+  .story-frame {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .story-navigation svg {
+    display: none;
+  }
+  .story-top,
+  .story-actions {
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+  }
+}
+
+@media (max-width: 350px) {
+  .story-index {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-picture {
+    transition: none;
+  }
+}

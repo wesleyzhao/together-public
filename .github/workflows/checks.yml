@@ -1,0 +1,91 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    # Check the first push, then PRs and manual runs. Don't repeat a PR on merge.
+    if: github.event.repository.visibility == 'public' && (github.event_name != 'push' || github.event.created)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # Also run this locally before committing. CI can only catch a leak after push.
+      - run: npm run check:privacy
+      - run: npm ci --include=dev --include=optional --no-audit --no-fund
+      - run: npm test
+      - run: python3 -B -m unittest discover -s tests -p 'test_*.py'
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run test:e2e
+
+  ios:
+    needs: web
+    runs-on: macos-26
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --include=dev --include=optional --no-audit --no-fund
+      - run: npm run ios:sync
+      - run: git diff --exit-code --stat HEAD
+      - name: Check compatibility with pending posts from earlier builds
+        run: |
+          xcrun swiftc ios/App/App/PostRetry.swift ios/App/App/SharingProbe.swift tests/PostRetryTests.swift -o "$RUNNER_TEMP/test-retry"
+          "$RUNNER_TEMP/test-retry"
+      - name: Build for the iPhone simulator
+        run: |
+          xcodebuild -version
+          xcodebuild -quiet -project ios/App/App.xcodeproj -scheme App \
+            -onlyUsePackageVersionsFromResolvedFile -disableAutomaticPackageResolution \
+            -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/build" CODE_SIGNING_ALLOWED=NO build
+          app="$RUNNER_TEMP/build/Build/Products/Debug-iphonesimulator/App.app"
+          test -s "$app/public/index.html"
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = com.example.together
+          test -s "$app/PrivacyInfo.xcprivacy"
+          plutil -lint "$app/Info.plist" "$app/PrivacyInfo.xcprivacy"
+      - name: Launch Together in an iPhone simulator
+        run: bash scripts/ios-launch.sh
+      - name: Compile and inspect an unsigned iPhone release
+        run: |
+          sdk=$(xcrun --sdk iphoneos --show-sdk-version)
+          test "${sdk%%.*}" -ge 26
+          xcodebuild -quiet -project ios/App/App.xcodeproj -scheme App \
+            -onlyUsePackageVersionsFromResolvedFile -disableAutomaticPackageResolution \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/device" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          app="$RUNNER_TEMP/device/Build/Products/Release-iphoneos/App.app"
+          test -s "$app/public/index.html"
+          test -s "$app/PrivacyInfo.xcprivacy"
+          test ! -e "$app/embedded.mobileprovision"
+          test ! -e "$app/_CodeSignature/CodeResources"
+          plutil -lint "$app/Info.plist" "$app/PrivacyInfo.xcprivacy" ios/App/App/App.entitlements
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = com.example.together
+          test "$(plutil -extract DTPlatformName raw "$app/Info.plist")" = iphoneos
+          xcrun lipo "$app/App" -verify_arch arm64
+          git diff --exit-code --stat HEAD

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="back" x2=".8" y2="1"><stop stop-color="#ffbd77"/><stop offset=".48" stop-color="#fa5c64"/><stop offset="1" stop-color="#c62476"/></linearGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#663688"/><stop offset=".43" stop-color="#e05e83"/><stop offset=".8" stop-color="#ffac60"/><stop offset="1" stop-color="#ffdf93"/></linearGradient>
+    <linearGradient id="paper" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff1db"/></linearGradient>
+    <clipPath id="picture"><rect x="29" y="24" width="72" height="65" rx="5"/></clipPath>
+  </defs>
+  <path fill="url(#back)" d="M0 0h128v128H0z"/>
+  <g transform="rotate(13 64 64)"><rect x="19" y="22" width="88" height="92" rx="11" fill="#8b184a" opacity=".3"/><rect x="19" y="18" width="88" height="92" rx="10" fill="#ffe4be"/><rect x="25" y="24" width="76" height="70" rx="6" fill="#903364"/></g>
+  <g transform="rotate(-10 64 64)">
+    <rect x="18" y="21" width="93" height="96" rx="12" fill="#721739" opacity=".3"/>
+    <rect x="21" y="16" width="88" height="94" rx="11" fill="url(#paper)"/>
+    <g clip-path="url(#picture)">
+      <path fill="url(#sky)" d="M28 22h77v68H28z"/>
+      <circle cx="72" cy="53" r="16" fill="#fff5cb"/>
+      <path fill="#a73f69" d="M25 62Q35 44 50 52L68 62 105 43V92H25z"/>
+      <path fill="#562960" d="M22 43Q39 45 60 64L76 69 107 57V96H22z"/>
+      <path fill="#ff975f" d="M30 64H100V92H30z"/>
+      <path fill="#fff6b2" d="M63 65H82L74 68H86L66 71H78L61 74H83L55 87 62 78 54 77 69 72 59 69 72 67Z"/>
+      <path fill="#372054" d="M25 58Q50 61 60 71L40 74 57 80 33 92H25zM107 49Q88 55 79 67L99 71 76 77 65 91H107Z"/>
+    </g>
+    <path d="M65 105c-17-10-6-17 0-10 6-7 17 0 0 10" fill="#ed435b"/>
+  </g>
+</svg>

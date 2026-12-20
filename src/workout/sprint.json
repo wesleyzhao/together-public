@@ -1,0 +1,595 @@
+[
+  [
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Squat Jumps","reps":["5","5","5","5"]},
+      {"name":"Cleans","reps":["5","4","2","2","2","2","2","2","2"],"max":"clean","percent":["50","60","70","70","70","70","75","75","75"]},
+      {"name":"Squat","reps":["8","5","6","6","6","6","6"],"max":"squat","percent":["50","60","70","70","70","70","70"]},
+      {"name":"Goodmornings","reps":["6","6","6","6","6"]},
+      {"name":"DB Walking Lunges","reps":["8","8","8","8"]},
+      {"name":"DB Bent Over Lateral Raises","reps":["8","8","8","8"]},
+      {"name":"Abs","total":175}
+    ],
+    [
+      {"name":"3 way shoulder series","reps":["15","15"],"cue":"warm-up, 5 lbs"},
+      {"name":"Bench Press","reps":["8","6","5","5","5","5","5","5","5"],"max":"bench","percent":["50","60","70","70","75","75","75","75","75"]},
+      {"name":"Standing Press","reps":["5","5","5","5","5"]},
+      {"name":"DB Incline","reps":["8","8","8","8"]},
+      {"name":"Lat Pulldown","reps":["12","12","12","12","12","12"]},
+      {"name":"Dips","reps":["12","12","12","12","12"]},
+      {"name":"DB Hammer Curl","reps":["12","12","12","12","12","12"]},
+      {"name":"Abs","total":150}
+    ],
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Deadlift","reps":["5","4","4","4","4","4","4"],"max":"deadlift","percent":["55","65","75","75","75","75","75"]},
+      {"name":"Cleanpulls","reps":["5","4","3","3","3","3","3","3"],"max":"cleanpull","percent":["50","60","70","80","80","80","80","80"],"cue":"from floor"},
+      {"name":"BB Bent Rows","reps":["8","8","8","8"],"cue":"underhand grip"},
+      {"name":"BB Front Raise","reps":["8","8","8","8"]},
+      {"name":"Front Squat","reps":["5","5","5","5","5"],"max":"squat","percent":["55","70","70","70","70"],"factor":0.7,"cue":"use 70% squat max"},
+      {"name":"Glute Ham Raises","reps":["8","8","8","8"]},
+      {"name":"Reverse BB Curls","reps":["15","15","15"]},
+      {"name":"Arm Action Drill 2 x 10 seconds","rounds":2},
+      {"name":"15-10s","rounds":15}
+    ]
+  ],
+  [
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Squat Jumps","reps":["5","5","5","5"]},
+      {"name":"Cleans","reps":["5","4","3","3","3","3","3","3","3","3"],"max":"clean","percent":["50","60","70","75","75","75","75","75","75","75"]},
+      {"name":"Squat","reps":["8","5","5","5","5","5","5"],"max":"squat","percent":["50","65","75","75","75","75","75"]},
+      {"name":"Goodmornings","reps":["5","5","5","5","5"]},
+      {"name":"DB Backwards Lunges","reps":["6","6","6","6"]},
+      {"name":"DB Bent Over Lateral Raises","reps":["8","8","8","8"]},
+      {"name":"Abs","total":175}
+    ],
+    [
+      {"name":"3 way shoulder series","reps":["15","15"],"cue":"warm-up, 5 lbs"},
+      {"name":"Bench Press","reps":["8","6","3","5","5","5","5","5"],"max":"bench","percent":["50","60","65","75","75","75","75","75"]},
+      {"name":"Standing Press","reps":["4","4","4","4","4"]},
+      {"name":"DB Incline","reps":["7","7","7","7","7"],"cue":"heavier"},
+      {"name":"Lat Pulldown","reps":["10","10","10","10","10"]},
+      {"name":"Dips","reps":["10","10","10","10","10"]},
+      {"name":"DB Hammer Curl","reps":["10","10","10","10","10"]},
+      {"name":"Abs","total":150}
+    ],
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Deadlift","reps":["5","4","3","AMAP"],"max":"deadlift","percent":["55","65","75","75"]},
+      {"name":"Cleanpulls","reps":["4","4","3","2","2","2","2","2"],"max":"cleanpull","percent":["50","60","70","80","80","80","80","80"]},
+      {"name":"BB Bent Rows","reps":["6","6","6","6","6"],"cue":"underhand grip"},
+      {"name":"BB Front Raise","reps":["8","8","8","8","8"]},
+      {"name":"Front Squat","reps":["5","3","3","3","3"],"max":"squat","percent":["65","75","75","75","75"],"factor":0.7,"cue":"use 70% squat max"},
+      {"name":"Glute Ham Raises","reps":["6","6","6","6"]},
+      {"name":"Reverse BB Curls","reps":["15","15","15"]},
+      {"name":"8 x 10yd sprints","rounds":8},
+      {"name":"10 x 20 yd sprints","rounds":10},
+      {"name":"2 x Half-Gassers","rounds":2,"cue":"sprint the width of the field 2x (down and back)"}
+    ]
+  ],
+  [
+    [
+      {"name":"Cleanpulls","reps":["5","4","3","3","3","3","3","3"],"max":"cleanpull","percent":["50","60","70","80","80","80","80","80"],"cue":"from floor"},
+      {"name":"Hang Cleans","reps":["5","4","3","3","3","3","3","3"],"max":"clean","percent":["50","60","75","75","75","75","75","75"]},
+      {"name":"Squats","reps":["8","6","4","4","4","4","4","AMAP"],"max":"squat","percent":["50","65","75","75","75","75","75","55"]},
+      {"name":"DB Walking Lunge","reps":["6","6","6","6"]},
+      {"name":"Weighted Hypers","reps":["10","10","10"],"cue":"plate behind neck"},
+      {"name":"DB RDL","reps":["6","6","6","6","6"]},
+      {"name":"Abs","total":150}
+    ],
+    [
+      {"name":"3 way shoulder series","reps":["15","15"],"cue":"warm-up, 5 lbs"},
+      {"name":"Bench","reps":["8","6","4","5","5","5","5","5","5","AMAP"],"max":"bench","percent":["50","60","70","75","75","75","75","75","75","55"]},
+      {"name":"Pull Ups","total":40},
+      {"name":"DB Incline Bench","reps":["6","6","6","6","6"],"cue":"heavier"},
+      {"name":"DB Row","reps":["6","6","6","6","6"],"superset":"previous"},
+      {"name":"DB Front/Lateral Raise Combo","reps":["8","8","8","8"]},
+      {"name":"Tricep Pushdowns","reps":["8","8","8","8","20"]},
+      {"name":"2 x 10 seconds Arm Action Drill","rounds":2},
+      {"name":"14- 40s","rounds":14,"cue":"45 sec recovery"}
+    ],
+    [
+      {"name":"Deadlift","reps":["8","5","4","4","4","4","4"],"max":"deadlift","percent":["50","60","70","70","70","70","70"]},
+      {"name":"BB Shrugs","reps":["12","12","12","12","12"]},
+      {"name":"BB Bent Rows","reps":["5","5","5","5","5"],"cue":"heavier"},
+      {"name":"Front Squat","reps":["5","3","3","3","3","3"],"max":"squat","percent":["50","75","75","75","75","75"],"factor":0.7,"cue":"use 70% squat max"},
+      {"name":"Squat Jumps","reps":["4","4","4","4"],"superset":"previous"},
+      {"name":"Hamstring Curl Machine","reps":["10","10","10","10"]},
+      {"name":"Dips","total":60},
+      {"name":"Curls","reps":["12","12","12","12"],"superset":"previous"},
+      {"name":"20 shuttle x 4 (10 and back)","rounds":4},
+      {"name":"60 shuttle x 8 (5- back, 10-back, 15- back)","rounds":8,"cue":"Rest 45 sec between reps"}
+    ]
+  ],
+  [
+    [
+      {"name":"Cleanpulls","reps":["5","4","3","3","3","3","3","3"],"max":"cleanpull","percent":["50","60","70","80","80","80","80","80"],"cue":"from floor"},
+      {"name":"Hang Cleans","reps":["5","4","2","2","2","2","2","2","2","2"],"max":"clean","percent":["50","65","75","75","75","75","75","75","75","75"]},
+      {"name":"Squats","reps":["6","6","4","4","4","4","4","4","AMAP"],"max":"squat","percent":["65","65","75","75","75","75","75","75","55"]},
+      {"name":"DB Lateral Lunge","reps":["6","6","6","6"]},
+      {"name":"Bodyweight Hypers","reps":["15","15","15"]},
+      {"name":"DB RDL","reps":["6","6","6","6"]},
+      {"name":"Abs","total":150}
+    ],
+    [
+      {"name":"Bench","reps":["8","6","4","4","4","4","4","4","4","15","15"],"max":"bench","percent":["55","65","70","75","75","75","75","75","75","55","55"]},
+      {"name":"Pull Ups","total":45,"superset":"previous"},
+      {"name":"BB Incline Bench","reps":["5","4","4","4","4"],"max":"bench","percent":["70","75","75","75","75"],"factor":0.85,"cue":"use 85% bench max"},
+      {"name":"DB Floor Row","reps":["8","8","8","8"]},
+      {"name":"DB Standing Press","reps":["8","8","8","8"]},
+      {"name":"Tricep Pushdowns","reps":["8","8","8","8","20"]},
+      {"name":"Abs","total":175},
+      {"name":"Arm Action Drill 3 x 10 seconds","rounds":3},
+      {"name":"10-10s","rounds":10},
+      {"name":"10-20s","rounds":10},
+      {"name":"5-40s","rounds":5}
+    ],
+    [
+      {"name":"Squat Jumps","reps":["5","5","5","5","5"],"cue":"reset"},
+      {"name":"Deadlift","reps":["8","5","4","4","4","4","4"],"max":"deadlift","percent":["50","60","75","75","75","75","75"]},
+      {"name":"BB Shrugs","reps":["8","8","8","8","8"]},
+      {"name":"BB Bent Rows","reps":["5","5","5","5","5"]},
+      {"name":"Front Squat","reps":["5","3","3","3","3","3"],"max":"squat","percent":["50","75","75","75","75","75"],"factor":0.7,"cue":"use 70% squat max"},
+      {"name":"Lunge Jumps","reps":["6","6","6","6"],"cue":"reset on landing","superset":"previous"},
+      {"name":"Goodmornings","reps":["8","8","8","8"]},
+      {"name":"Dips","total":60},
+      {"name":"Curls","reps":["12","12","12","12"],"superset":"previous"},
+      {"name":"20 shuttle x 4 (10 and back)","rounds":4},
+      {"name":"60 shuttle x 8 (5- back, 10-back, 15-bk)","rounds":8}
+    ]
+  ],
+  [
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Cleanpulls","reps":["5","4","3","3","3","3","3","3"],"max":"cleanpull","percent":["50","60","70","85","85","85","85","85"],"cue":"from floor"},
+      {"name":"Hang Cleans","reps":["5","4","3","2","2","2","2","2","2"],"max":"clean","percent":["50","60","70","80","80","80","80","80","80"]},
+      {"name":"Squats","reps":["8","6","4","3","3","3","3","3","3","15"],"max":"squat","percent":["50","60","70","80","80","80","80","80","80","60"]},
+      {"name":"DB Lateral Lunge","reps":["6","6","6","6"]},
+      {"name":"Bodyweight Hypers","reps":["15","15","15","15"]},
+      {"name":"DB RDL","reps":["5","5","5","5","5"]},
+      {"name":"Abs","total":150}
+    ],
+    [
+      {"name":"3 way shoulder series","reps":["15","15"],"cue":"warm-up, 5 lbs"},
+      {"name":"Bench","reps":["8","6","4","3","3","3","3","3","3","16","16"],"max":"bench","percent":["50","60","70","80","80","80","80","80","80","55","55"]},
+      {"name":"Pull Ups","total":45,"cue":"change grip"},
+      {"name":"BB Incline Bench","reps":["5","4","4","4","4"],"max":"bench","percent":["70","80","80","80","80"],"factor":0.85,"cue":"use 85% bench max"},
+      {"name":"DB Floor Row","reps":["8","8","8","8"]},
+      {"name":"DB Standing Press","reps":["8","8","8","8","8"]},
+      {"name":"Tricep Pushdowns","reps":["8","8","8","8","20","20"]},
+      {"name":"Abs","total":175},
+      {"name":"Arm Action Drill 3 x 10 seconds","rounds":3},
+      {"name":"10-10s","rounds":10},
+      {"name":"10-20s","rounds":10},
+      {"name":"5-40s","rounds":5}
+    ],
+    [
+      {"name":"Squat Jumps","reps":["5","5","5","5","5"]},
+      {"name":"Deadlift","reps":["8","5","4","3","3","3","3","3","15"],"max":"deadlift","percent":["50","60","70","80","80","80","80","80","60"]},
+      {"name":"BB Shrugs","reps":["8","8","8","8","8"]},
+      {"name":"BB Bent Rows to chest","reps":["5","5","5","5","5"],"cue":"with 2 sec pause"},
+      {"name":"Front Squat","reps":["5","5","3","3","3"],"max":"squat","percent":["50","65","80","80","80"],"factor":0.7,"cue":"use 70% squat max"},
+      {"name":"Lunge Jumps","reps":["5","5","5","5"],"cue":"reset on landing","superset":"previous"},
+      {"name":"Goodmornings","reps":["8","8","8","8"]},
+      {"name":"Dips","total":60},
+      {"name":"Curls","reps":["10","10","10","10"],"cue":"your choice","superset":"previous"},
+      {"name":"20 shuttle x 4 (10 and back)","rounds":4},
+      {"name":"60 shuttle x 8 (5- back, 10-back, 15-bk)","rounds":8,"cue":"Rest 45 sec btw reps"}
+    ]
+  ],
+  [
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Cleanpulls","reps":["5","4","3","3","3","3","3"],"max":"cleanpull","percent":["50","60","70","70","70","70","70"],"cue":"from floor"},
+      {"name":"Hang Cleans","reps":["5","4","3","3","3","3","3","3","3"],"max":"clean","percent":["50","60","70","70","70","70","70","70","70"]},
+      {"name":"Squats","reps":["8","6","5","5","5","5","5"],"max":"squat","percent":["50","60","70","70","70","70","70"]},
+      {"name":"DB Lateral Lunge","reps":["6","6","6","6"]},
+      {"name":"Bodyweight Hypers","reps":["15","15","15","15"]},
+      {"name":"DB RDL","reps":["5","5","5","5","5"]},
+      {"name":"Abs","total":150}
+    ],
+    [
+      {"name":"Banded Pull Aparts","reps":["20","20"]},
+      {"name":"Bench","reps":["8","6","5","5","5","5","AMAP"],"max":"bench","percent":["50","60","70","70","70","70","70"]},
+      {"name":"Negative Pull Ups","total":30,"cue":"5 sec count"},
+      {"name":"BB Incline Bench","reps":["5","3","3","3","3"],"max":"bench","percent":["70","75","75","75","75"],"factor":0.8,"cue":"use 80% bench max"},
+      {"name":"DB Floor Row","reps":["6","6","6","6"]},
+      {"name":"DB Standing Press","reps":["6","6","6","6"],"superset":"previous"},
+      {"name":"Tricep Pushdowns","reps":["8","8","8","8","20","20"]},
+      {"name":"Abs","total":175},
+      {"name":"Wall Drill 2 x 5 for 2 count each leg","rounds":2},
+      {"name":"20-20s","rounds":20},
+      {"name":"10-10s","rounds":10}
+    ],
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Squat Jumps","reps":["5","5","5","5","5"],"cue":"rapid fire"},
+      {"name":"Deadlift","reps":["8","5","AMAP"],"max":"deadlift","percent":["50","60","70"]},
+      {"name":"BB Shrugs","reps":["8","8","8","8","8"]},
+      {"name":"BB Bent Rows to chest","reps":["5","5","5","5","5"],"cue":"with 2 sec pause"},
+      {"name":"Front Squat","reps":["5","5","5","5","5","5"],"max":"squat","percent":["50","65","65","65","65","65"],"factor":0.7,"cue":"use 70% squat max"},
+      {"name":"Lunge Jumps","reps":["5","5","5","5"],"cue":"reset on landing","superset":"previous"},
+      {"name":"Glute Ham Raises","reps":["6","6","6","6"]},
+      {"name":"Dips","total":40},
+      {"name":"Curls- your choice","reps":["8","8","8","8"]},
+      {"name":"5 x 1/2 gassers","rounds":5,"cue":"sprint width of field 2x · Rest: 45 seconds between reps · Target Time: Under 18 seconds"}
+    ]
+  ],
+  [
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Cleanpulls","reps":["5","4","3","3","2","2","2","2"],"max":"cleanpull","percent":["50","60","70","80","90","90","90","90"],"cue":"from floor"},
+      {"name":"Hang Cleans","reps":["4","3","2","2","2","2","2","2","2"],"max":"clean","percent":["65","75","80","85","85","85","85","85","85"]},
+      {"name":"Squats","reps":["8","6","4","3","3","3","3","3","14"],"max":"squat","percent":["50","65","75","85","85","85","85","85","60"]},
+      {"name":"DB Lateral Lunge","reps":["6","6","6","6"]},
+      {"name":"Bodyweight Hypers","reps":["15","15","15"]},
+      {"name":"DB RDL","reps":["6","6","6","6"]},
+      {"name":"Abs","total":150}
+    ],
+    [
+      {"name":"Banded Pull Aparts","reps":["20","20"]},
+      {"name":"Bench","reps":["8","6","4","3","3","3","AMAP"],"max":"bench","percent":["50","60","70","80","80","80","85"]},
+      {"name":"Pull Ups","total":40},
+      {"name":"BB Incline Bench","reps":["5","4","4","4","4"],"max":"bench","percent":["70","80","80","80","80"],"factor":0.8,"cue":"use 80% bench max"},
+      {"name":"DB Floor Row","reps":["6","6","6","6","6"]},
+      {"name":"DB Standing Press","reps":["6","6","6","6","6"]},
+      {"name":"Tricep Pushdowns","reps":["8","8","8","8","35"]},
+      {"name":"Abs","total":200},
+      {"name":"Wall Drill 2 x 5 for 2 count each leg","rounds":2},
+      {"name":"14- 40s","rounds":14,"cue":"45 sec recovery"}
+    ],
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Squat Jumps","reps":["5","5","5","5","5"],"cue":"rapid fire"},
+      {"name":"Deadlift","reps":["8","5","4","2","2","2","5"],"max":"deadlift","percent":["50","60","75","85","85","85","85"]},
+      {"name":"BB Shrugs","reps":["6","6","6","6","6"]},
+      {"name":"BB Bent Rows to chest","reps":["5","5","5","5","5"],"cue":"with 2 sec pause"},
+      {"name":"Back Squat","reps":["5","4","3","3","3"],"max":"squat","percent":["50","65","75","75","75"]},
+      {"name":"Tuck Jumps","reps":["5","5","5","5","5"],"superset":"previous"},
+      {"name":"Glute Hams","reps":["6","6","6","6"]},
+      {"name":"Dips","total":60},
+      {"name":"Curls- your choice","total":50},
+      {"name":"5 x 1/2 gassers","rounds":5,"cue":"sprint width of field 2x · Rest: 45 seconds between reps · Target Time: Under 18 seconds"}
+    ]
+  ],
+  [
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Box Jumps","reps":["5","5","5"]},
+      {"name":"Cleanpulls","reps":["5","4","3","2","2","2","2","2"],"max":"cleanpull","percent":["50","60","75","85","85","85","85","85"],"cue":"from floor"},
+      {"name":"Hang Cleans","reps":["4","3","2","2","2","2","2","2","2","2"],"max":"clean","percent":["60","70","80","80","80","80","80","80","80","80"]},
+      {"name":"Squats","reps":["8","6","4","3","3","3","AMAP"],"max":"squat","percent":["50","60","70","80","80","80","80"]},
+      {"name":"DB Backwards Lunge","reps":["6","6","6"]},
+      {"name":"Reverse Hypers","reps":["15","15","15"]},
+      {"name":"Goodmornings","reps":["5","5","5","5"]},
+      {"name":"Abs","total":175}
+    ],
+    [
+      {"name":"Banded Pull Aparts","reps":["25","25"]},
+      {"name":"Bench","reps":["5","4","3","3","3","3","AMAP"],"max":"bench","percent":["50","60","70","80","80","80","80"]},
+      {"name":"Weighted Pull Ups","reps":["5","5","5","5","5"]},
+      {"name":"BB Incline Bench","reps":["5","4","4","4","4"],"max":"bench","percent":["70","80","80","80","80"],"factor":0.8,"cue":"use 80% bench max"},
+      {"name":"Seated Row Machine","reps":["8","8","8","8"]},
+      {"name":"DB Standing Press","reps":["5","5","5","5","5"]},
+      {"name":"Tricep Pushdowns","reps":["15","15","15","15"],"cue":"different grip each set"},
+      {"name":"Abs","total":200},
+      {"name":"Wall Drill 2 x 5 for 3 count each leg","rounds":2},
+      {"name":"14- 40s","rounds":14,"cue":"45 sec recovery"}
+    ],
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Squat Jumps","reps":["5","5","5","5","5"],"superset":"next"},
+      {"name":"Deadlift","reps":["8","5","4","3","3","3","AMAP"],"max":"deadlift","percent":["50","60","70","80","80","80","80"]},
+      {"name":"BB Shrugs","reps":["8","8","8","8","8"]},
+      {"name":"Back Squat","reps":["5","4","3","3","3","3"],"max":"squat","percent":["50","65","80","80","80","80"]},
+      {"name":"Tuck Jumps","reps":["5","5","5","5","5"],"cue":"rapid","superset":"previous"},
+      {"name":"Bent Over Rows","reps":["5","5","5","5","5"],"cue":"underhand grip"},
+      {"name":"Dips","total":60,"cue":"go to failure on last set"},
+      {"name":"BB Curls","reps":["12","12","12","12"]},
+      {"name":"DB Bench","reps":["12","12","12","12"],"superset":"previous"},
+      {"name":"12 stadiums","rounds":12,"cue":"If no stadium steps nearby do 12 x 100s- 1 min rest btw"}
+    ]
+  ],
+  [
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Box Jumps","reps":["5","5","5"]},
+      {"name":"Cleanpulls","reps":["5","4","3","2","1","1","1"],"max":"cleanpull","percent":["50","60","70","80","90","90","90"],"cue":"from floor"},
+      {"name":"Hang Cleans","reps":["4","3","2","2","2","2","2"],"max":"clean","percent":["60","70","85","85","85","85","85"]},
+      {"name":"Squats","reps":["6","6","4","3","AMAP"],"max":"squat","percent":["50","60","70","80","85"]},
+      {"name":"DB Backwards Lunge","reps":["6","6","6","6"]},
+      {"name":"Reverse Hypers","reps":["15","15","15"]},
+      {"name":"Goodmornings","reps":["5","5","5","5","5","5"]},
+      {"name":"Abs","total":175}
+    ],
+    [
+      {"name":"Banded Pull Aparts","reps":["25","25"]},
+      {"name":"Bench","reps":["5","4","3","3","3","3","AMAP","15"],"max":"bench","percent":["50","60","70","80","80","80","85","60"]},
+      {"name":"Weighted Pull Ups","reps":["5","5","5","5","5"]},
+      {"name":"Floor Press","reps":["5","5","5","5","5"],"max":"bench","percent":["70","75","75","75","75"],"factor":0.9,"cue":"use 90% bench max"},
+      {"name":"Seated Row Machine","reps":["8","8","8","8","8"]},
+      {"name":"DB Standing Press","reps":["6","6","6","6"]},
+      {"name":"Tricep Pushdowns","reps":["15","15","15","15","15","25"],"cue":"different grip each set"},
+      {"name":"Wall Drill 2 x 5 for 3 count each leg","rounds":2},
+      {"name":"14- 40s","rounds":14,"cue":"45 sec recovery"}
+    ],
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Squat Jumps","reps":["5","5","5","5","5"]},
+      {"name":"Deadlift","reps":["6","5","4","3","AMAP","12"],"max":"deadlift","percent":["50","60","70","80","85","60"]},
+      {"name":"DB Shrugs","reps":["10","10","10","10","10"]},
+      {"name":"Speed Squat","reps":["5","4","2","2","2","2"],"max":"squat","percent":["50","60","70","70","70","70"]},
+      {"name":"Lunge Jumps","reps":["4","4","4","4"],"cue":"rapid fire","superset":"previous"},
+      {"name":"Bent Over Rows","reps":["5","5","5","5","5"],"cue":"underhand grip"},
+      {"name":"Dips","total":80,"cue":"go to failure on last set"},
+      {"name":"BB Curls","reps":["12","12","12","12","20"]},
+      {"name":"6 x 1/2 gassers","rounds":6,"cue":"sprint width of field 2x · Rest: 45 seconds between reps · Target Time: Under 18 seconds"}
+    ]
+  ],
+  [
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Box Jumps","reps":["5","5","5","5","5"]},
+      {"name":"Hang Cleans","reps":["4","3","2","2","2","2","2","2","2"],"max":"clean","percent":["60","70","80","80","80","80","80","80","80"]},
+      {"name":"Squats","reps":["6","6","4","5","5","5","5","5"],"max":"squat","percent":["50","60","70","75","75","75","75","75"]},
+      {"name":"DB Backwards Lunge","reps":["6","6","6"]},
+      {"name":"Reverse Hypers","reps":["15","15","15"]},
+      {"name":"Goodmornings","reps":["5","5","5","5"]},
+      {"name":"Abs","total":125}
+    ],
+    [
+      {"name":"Banded Pull Aparts","reps":["25","25"]},
+      {"name":"Bench","reps":["5","4","5","5","5","5","5","6","AMAP"],"max":"bench","percent":["55","65","75","75","75","75","75","70","60"]},
+      {"name":"Unweighted Pull Ups","reps":["8","8","8","8"]},
+      {"name":"Floor Press","reps":["4","4","4","4","4"],"max":"bench","percent":["70","80","80","80","80"],"factor":0.9,"cue":"use 90% bench max"},
+      {"name":"Seated Row Machine","reps":["8","8","8","8","8","8"]},
+      {"name":"BB Standing Press","reps":["5","5","5","5","5"]},
+      {"name":"Tricep Pushdowns","reps":["15","15","15"],"cue":"different grip each set"},
+      {"name":"Abs","total":200},
+      {"name":"10-10s","rounds":10},
+      {"name":"10-20s","rounds":10},
+      {"name":"5-40s","rounds":5}
+    ],
+    [
+      {"name":"Squat Jumps","reps":["5","5","5","5","5"]},
+      {"name":"Deadlift","reps":["8","5","4","4","4","4","4","15"],"max":"deadlift","percent":["50","60","70","80","80","80","80","55"]},
+      {"name":"DB Shrugs","reps":["8","8","8","8"]},
+      {"name":"3 pos clean","reps":["3","3","3"],"cue":"w/ 50% bodyweight"},
+      {"name":"Front Squat","reps":["5","4","3","3","3"],"max":"squat","percent":["50","60","70","70","70"],"factor":0.7,"cue":"use 70% squat max"},
+      {"name":"Lunge Jumps","reps":["5 each leg","5 each leg","5 each leg"],"cue":"rapid","superset":"previous"},
+      {"name":"Bent Over Rows","reps":["5","5","5","5"],"cue":"underhand grip"},
+      {"name":"Dips","total":100},
+      {"name":"BB Curls","reps":["10","10","10","10","20"],"superset":"previous"},
+      {"name":"12 stadiums","rounds":12,"cue":"If no stadium steps nearby do 12 x 100s- 1 min rest btw"}
+    ]
+  ],
+  [
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Box Jumps","reps":["6","6","6","6"]},
+      {"name":"Hang Cleans","reps":["4","3","3","1","1","1","1"],"max":"clean","percent":["60","70","80","90","90","90","90"]},
+      {"name":"Squats","reps":["6","6","4","2","2","2","2","2"],"max":"squat","percent":["50","60","70","80","90","90","90","90"]},
+      {"name":"BB Lunge","reps":["6","6","6","6"],"cue":"use 60% BW"},
+      {"name":"Reverse Hypers","reps":["15","15","15"]},
+      {"name":"Goodmornings","reps":["5","5","5","5"]},
+      {"name":"Abs","total":125}
+    ],
+    [
+      {"name":"Banded Pull Aparts","reps":["20","20"]},
+      {"name":"Bench","reps":["5","4","3","2","2","2","2","AMAP","AMAP","AMAP"],"max":"bench","percent":["50","60","70","80","90","90","90","70","60","50"],"cue":"no typo!"},
+      {"name":"Weighted Pull Ups","reps":["5","5","5","5"]},
+      {"name":"DB Incline Bench","reps":["10","10","10","10","10"]},
+      {"name":"4 way Neck","reps":["20","20"],"cue":"use machine or partner"},
+      {"name":"BB Standing Press","reps":["4","4","4","4","4"]},
+      {"name":"Tricep Pushdowns","reps":["15","15","15"],"cue":"different grip each set"},
+      {"name":"MB Abs","total":200},
+      {"name":"Wall Drill 2 x 5 for 3 count each leg","rounds":2},
+      {"name":"10-10s","rounds":10},
+      {"name":"10-20s","rounds":10},
+      {"name":"5-40s","rounds":5}
+    ],
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Squat Jumps","reps":["5","5","5","5","5"],"cue":"rapid fire","superset":"next"},
+      {"name":"Deadlift","reps":["8","5","4","3","1","1","1","1","1"],"max":"deadlift","percent":["50","60","70","80","90","90","90","90","90"]},
+      {"name":"BB Shrugs","reps":["6","6","6","6"],"cue":"heavy!"},
+      {"name":"3 pos clean","reps":["3","3","3"],"cue":"w/ 50% bodyweight"},
+      {"name":"Lunge Jumps","reps":["5","5","5","5"],"superset":"previous"},
+      {"name":"Lat Pulldown","reps":["10","10","10","10","10"]},
+      {"name":"Dips","total":80,"cue":"go to failure on last set"},
+      {"name":"DB Curls","reps":["10","10","10","10","20"]},
+      {"name":"DB Bench","reps":["10","10","10","10"],"superset":"previous"},
+      {"name":"12 stadiums","rounds":12,"cue":"If no stadium steps nearby do 12 x 100s- 1 min rest btw"}
+    ]
+  ],
+  [
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Single Leg Vertical Jumps","reps":["4","4","4"],"cue":"jump off one foot - land on two"},
+      {"name":"Hang Cleans","reps":["4","3","3","2","2","2","2","2","2"],"max":"clean","percent":["60","70","80","85","85","85","85","85","85"]},
+      {"name":"Squats","reps":["6","6","4","3","3","3","3","3","15"],"max":"squat","percent":["50","60","75","85","85","85","85","85","55"]},
+      {"name":"BB Split Lunge","reps":["8","8","8"]},
+      {"name":"DB Bent Over Lateral Raise","reps":["12","12","12","12"]},
+      {"name":"Goodmornings","reps":["5","5","5","5","5"]},
+      {"name":"Abs","total":125}
+    ],
+    [
+      {"name":"Bench","reps":["5","4","3","4","4","4","4","AMAP","15"],"max":"bench","percent":["50","60","75","85","85","85","85","85","60"]},
+      {"name":"Chin Ups","total":40,"cue":"underhand grip"},
+      {"name":"Close Grip Bench","reps":["5","4","4","4","4","4"],"max":"bench","percent":["65","75","75","75","75","75"],"factor":0.8,"cue":"use 80% bench max"},
+      {"name":"BB Standing Press","reps":["3","3","3","3","3"]},
+      {"name":"Dips","total":100},
+      {"name":"DB Row","reps":["8","8","8","8"],"superset":"previous"},
+      {"name":"4 way Neck","reps":["20","20"],"cue":"use machine or partner"},
+      {"name":"MB Abs","total":200},
+      {"name":"10-10s","rounds":10},
+      {"name":"6-40s","rounds":6},
+      {"name":"6-60s","rounds":6}
+    ],
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Lunge Jumps","reps":["4","4","4","4"],"cue":"rapid fire"},
+      {"name":"Deadlift","reps":["5","4","3","3","3","3","3","3","15"],"max":"deadlift","percent":["50","60","75","85","85","85","85","85","60"]},
+      {"name":"3 pos clean","reps":["3","3","3"],"cue":"w/ 55% bodyweight"},
+      {"name":"BB Shrugs","reps":["6","6","6","6"],"cue":"heavy!"},
+      {"name":"Back Squat","reps":["4","4","4","4"],"max":"squat","percent":["65","65","65","65"]},
+      {"name":"Lat Pulldown","reps":["8","8","8","8","8"]},
+      {"name":"DB Curls","reps":["15","15","12","12","10"]},
+      {"name":"DB Bench","reps":["8","8","8","8"],"superset":"previous"},
+      {"name":"6 x 1/2 gassers","rounds":6,"cue":"sprint width of field 2x · Rest: 45 seconds between reps · Target Time: Under 18 seconds"}
+    ]
+  ],
+  [
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Single Leg Vertical Jumps","reps":["4","4","4"],"cue":"jump off one foot - land on two"},
+      {"name":"Hang Cleans","reps":["4","3","3","1","1","1","1","1"],"max":"clean","percent":["60","70","80","90","90","90","90","90"]},
+      {"name":"Squats","reps":["6","6","4","3","1","1","1","1","1"],"max":"squat","percent":["50","60","70","80","90","90","90","90","90"]},
+      {"name":"BB Split Lunge","reps":["6","6","6"]},
+      {"name":"DB Bent Over Lateral Raise","reps":["12","12","12","12"],"superset":"previous"},
+      {"name":"Goodmornings","reps":["5","5","5","5","5"]},
+      {"name":"Abs","total":150}
+    ],
+    [
+      {"name":"Banded Pull Aparts","reps":["20","20"]},
+      {"name":"Bench","reps":["5","4","3","3","1","1","1","1","1","AMAP"],"max":"bench","percent":["50","60","75","85","90","90","90","90","90","60"]},
+      {"name":"Chin Ups","total":40,"cue":"change grip"},
+      {"name":"Close Grip Bench","reps":["5","3","3","3","3","3"],"max":"bench","percent":["65","80","80","80","80","80"],"factor":0.8,"cue":"use 80% bench max"},
+      {"name":"BB Standing Press","reps":["3","3","3","3","3"],"cue":"heavy"},
+      {"name":"Dips","total":60},
+      {"name":"DB Row","reps":["8","8","8","8"],"superset":"previous"},
+      {"name":"4 way Neck","reps":["20","20"],"cue":"use machine or partner"},
+      {"name":"MB Abs","total":175},
+      {"name":"10-10s","rounds":10},
+      {"name":"4-40s","rounds":4},
+      {"name":"4-60s","rounds":4},
+      {"name":"4-80s","rounds":4}
+    ],
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Lunge Jumps","reps":["4","4","4","4"],"cue":"rapid fire"},
+      {"name":"Deadlift","reps":["5","4","3","2","1","1","AMAP"],"max":"deadlift","percent":["50","60","70","80","90","90","90"]},
+      {"name":"Long Jumps","reps":["4","4","4","4"],"superset":"previous"},
+      {"name":"3 pos clean","reps":["4","4","4"],"cue":"w/ 55% bodyweight"},
+      {"name":"BB Shrugs","reps":["10","10","10","10"]},
+      {"name":"Back Squat","reps":["4","3","3","3","3","3"],"max":"squat","percent":["55","70","70","70","70","70"]},
+      {"name":"Lat Pulldown","reps":["10","10","10","10"]},
+      {"name":"BB Curls","reps":["10","10","10","10","20"]},
+      {"name":"Abs","total":150},
+      {"name":"12 stadiums","rounds":12,"cue":"If no stadium steps nearby do 12 x 100s- 40 sec rest btw"}
+    ]
+  ],
+  [
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Single Leg Vertical Jumps","reps":["4","4","4"],"cue":"jump off one foot - land on two"},
+      {"name":"Hang Cleans","reps":["4","3","2","2","2","2","2","2","2","1"],"max":"clean","percent":["60","70","80","80","80","80","80","80","80","85"]},
+      {"name":"Squats","reps":["6","6","4","3","3","3","3","3","2","15"],"max":"squat","percent":["50","60","70","80","80","80","80","80","85","50"]},
+      {"name":"BB Split Lunge","reps":["6","6","6"]},
+      {"name":"DB Bent Over Lateral Raise","reps":["12","12","12","12"],"superset":"previous"},
+      {"name":"Goodmornings","reps":["5","5","5","5","5"]},
+      {"name":"Abs","total":150}
+    ],
+    [
+      {"name":"Banded Pull Aparts","reps":["20","20"]},
+      {"name":"Bench","reps":["5","4","4","3","3","3","3","3"],"max":"bench","percent":["50","60","70","80","80","80","80","80"]},
+      {"name":"Chin Ups","total":50,"cue":"change grip"},
+      {"name":"Close Grip Bench","reps":["5","4","4","4","4","4","15"],"max":"bench","percent":["65","80","80","80","80","80","50"],"factor":0.85,"cue":"use 85% bench max"},
+      {"name":"BB Standing Press","reps":["3","3","3","3","3","15"]},
+      {"name":"Dips","total":80},
+      {"name":"DB Row","reps":["6","6","6","6"],"superset":"previous"},
+      {"name":"4 way Neck","reps":["20","20"],"cue":"use machine or partner"},
+      {"name":"10-10s","rounds":10},
+      {"name":"4-40s","rounds":4},
+      {"name":"4-60s","rounds":4},
+      {"name":"4-80s","rounds":4}
+    ],
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Lunge Jumps","reps":["4","4","4","4"],"cue":"rapid fire"},
+      {"name":"Deadlift","reps":["5","4","3","3","3","3","3","3","AMAP"],"max":"deadlift","percent":["50","60","70","80","80","80","80","80","65"],"cue":"touch and go"},
+      {"name":"Long Jumps","reps":["4","4","4","4"],"superset":"previous"},
+      {"name":"3 pos clean","reps":["3","3","3"],"cue":"w/ 60% bodyweight"},
+      {"name":"BB Shrugs","reps":["10","10","10","10"]},
+      {"name":"Back Squat","reps":["4","3","3","3","3","3"],"max":"squat","percent":["55","70","70","70","70","70"],"superset":"previous"},
+      {"name":"Bent Over Rows","reps":["10","10","10","10"],"cue":"underhand grip"},
+      {"name":"DB Hammer Curls","reps":["8","8","8","8","8"]},
+      {"name":"DB Bench","reps":["5","5","5","5","5","15"],"superset":"previous"},
+      {"name":"Abs","total":150},
+      {"name":"12 stadiums","rounds":12,"cue":"If no stadium steps nearby do 16 x 100s- 45 sec rest btw"}
+    ]
+  ],
+  [
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Single Leg Vertical Jumps","reps":["4","4","4"],"cue":"jump off one foot - land on two"},
+      {"name":"Hang Cleans","reps":["4","3","2","1","1","1","1","1"],"max":"clean","percent":["60","70","80","90","95","95","95","95"]},
+      {"name":"Squats","reps":["6","4","3","2","1","1","1","1","1","15"],"max":"squat","percent":["50","60","70","80","90","95","95","95","95","55"]},
+      {"name":"BB Split Lunge","reps":["10","10","10"]},
+      {"name":"DB Bent Over Lateral Raise","reps":["12","12","12","12"]},
+      {"name":"Goodmornings","reps":["10","10","10"]},
+      {"name":"Abs","total":150}
+    ],
+    [
+      {"name":"Banded Pull Aparts","reps":["20","20"]},
+      {"name":"Bench","reps":["5","4","3","2","1","1","1","1","15"],"max":"bench","percent":["50","65","75","85","95","95","95","95","60"]},
+      {"name":"Chin Ups","total":40,"cue":"change grip"},
+      {"name":"Close Grip Bench","reps":["5","4","4","4"],"max":"bench","percent":["65","75","75","75"],"factor":0.85,"cue":"use 85% bench max"},
+      {"name":"BB Standing Press","reps":["5","5","5","5","5"]},
+      {"name":"Dips","total":60},
+      {"name":"DB Row","reps":["8","8","8","8"],"superset":"previous"},
+      {"name":"4 way Neck","reps":["20","20"],"cue":"use machine or partner"},
+      {"name":"10-10s","rounds":10},
+      {"name":"8-40s","rounds":8},
+      {"name":"8-60s","rounds":8}
+    ],
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Lunge Jumps","reps":["4","4","4","4"],"cue":"rapid fire"},
+      {"name":"Deadlift","reps":["5","4","3","2","1","1","1","1","1"],"max":"deadlift","percent":["50","60","70","80","90–95","90–95","90–95","90–95","90–95"]},
+      {"name":"Long Jumps","reps":["4","4","4","4","4"],"superset":"previous"},
+      {"name":"3 pos clean","reps":["4","4"],"cue":"w/ 60% bodyweight"},
+      {"name":"DB Shrugs","reps":["10","10","10","10","20"]},
+      {"name":"DB Bench","reps":["5","5","5","5"],"superset":"previous"},
+      {"name":"Lat Pulldown","reps":["10","10","10","10"]},
+      {"name":"Curls of choice","reps":["8","8","8","8","15"]},
+      {"name":"Abs","total":150},
+      {"name":"12 stadiums","rounds":12,"cue":"If no stadium steps nearby do 16 x 100s- 45 sec rest btw"}
+    ]
+  ],
+  [
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Single Leg Vertical Jumps","reps":["4","4","4"],"cue":"jump off one foot - land on two"},
+      {"name":"Hang Cleans","reps":["4","3","3","2","2","2","2","2","2"],"max":"clean","percent":["60","70","80","85","85","85","85","85","85"]},
+      {"name":"Squats","reps":["6","6","4","2","2","2","2","2","15"],"max":"squat","percent":["50","60","75","85","85","85","85","85","55"]},
+      {"name":"DB Bent Over Lateral Raise","reps":["12","12","12","12"]},
+      {"name":"Goodmornings","reps":["10","10","10","10","10"]},
+      {"name":"Abs","total":200}
+    ],
+    [
+      {"name":"Bench","reps":["5","4","3","4","4","4","4","AMAP","15"],"max":"bench","percent":["50","60","75","85","85","85","85","85","60"]},
+      {"name":"Chin Ups","reps":["10","10","10","max"],"cue":"change grip"},
+      {"name":"Close Grip Bench","reps":["5","4","4","4","4","4"],"max":"bench","percent":["65","75","75","75","75","75"],"factor":0.8,"cue":"use 80% bench max"},
+      {"name":"BB Standing Press","reps":["10","10","10","10","max"]},
+      {"name":"Dips","total":60},
+      {"name":"DB Row","reps":["8","8","8","8"],"superset":"previous"},
+      {"name":"4 way Neck","reps":["20","20"],"cue":"use machine or partner"},
+      {"name":"10-10s","rounds":10},
+      {"name":"6-40s","rounds":6},
+      {"name":"6-60s","rounds":6}
+    ],
+    [
+      {"name":"Dynamic Warm-Up"},
+      {"name":"Lunge Jumps","reps":["4","4","4","4"],"cue":"rapid fire"},
+      {"name":"Deadlift","reps":["5","4","3","2","2","2","2","2","15"],"max":"deadlift","percent":["50","60","75","85","85","85","85","85","60"]},
+      {"name":"BB Shrugs","reps":["15","15","15","15"]},
+      {"name":"Front Squat","reps":["4","4","4","4","4"],"max":"squat","percent":["65","75","75","75","75"],"factor":0.7,"cue":"use 70% squat max"},
+      {"name":"Bent Over Rows","reps":["10","10","10","10"],"cue":"underhand grip"},
+      {"name":"BB Curls","reps":["10","10","10","10","20"]},
+      {"name":"Abs","total":200},
+      {"name":"6 x 1/2 gassers","rounds":6,"cue":"sprint width of field 2x · Rest: 45 seconds between reps · Target Time: Under 18 seconds"}
+    ]
+  ]
+]

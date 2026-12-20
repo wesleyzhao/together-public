@@ -1,0 +1,43 @@
+html:has(.home:not([hidden])) {
+  overscroll-behavior-y: none;
+  overflow-anchor: none;
+}
+
+.refresh-control {
+  --pull: 0px;
+  --progress: 0;
+  height: var(--pull);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: height 0.28s cubic-bezier(0.2, 0.78, 0.23, 1);
+  color: var(--gray);
+  pointer-events: none;
+}
+.refresh-control svg {
+  transform: rotate(calc(var(--progress) * 360deg)) scale(calc(0.45 + 0.55 * var(--progress)));
+  opacity: var(--progress);
+}
+.refresh-control[data-drag] {
+  transition: none;
+}
+.refresh-control[data-busy] {
+  --pull: 52px;
+  --progress: 1;
+}
+.refresh-control[data-busy] svg {
+  transform: none;
+  animation: spin 0.75s steps(8) infinite;
+}
+.refresh-control span {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .refresh-control[data-busy] svg {
+    animation: none;
+  }
+}

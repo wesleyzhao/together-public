@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="field" x2=".38" y2="1"><stop stop-color="#15564c"/><stop offset=".56" stop-color="#092d30"/><stop offset="1" stop-color="#04151d"/></linearGradient>
+    <linearGradient id="plate" x2=".3" y2="1"><stop stop-color="#e0ff83"/><stop offset=".48" stop-color="#58ffae"/><stop offset="1" stop-color="#05cd94"/></linearGradient>
+    <linearGradient id="bar" x2="0" y2="1"><stop stop-color="#afffdd"/><stop offset=".34" stop-color="#f0fff5"/><stop offset=".5" stop-color="#94cfc7"/><stop offset="1" stop-color="#4c928e"/></linearGradient>
+    <g id="end">
+      <rect x="32" y="-34" width="17" height="71" rx="7" fill="#007963"/>
+      <rect x="27" y="-36" width="17" height="70" rx="7" fill="url(#plate)"/>
+      <rect x="50" y="-22" width="13" height="47" rx="5" fill="#007963"/>
+      <rect x="47" y="-25" width="12" height="48" rx="5" fill="url(#plate)"/>
+      <path d="M31-19V-29Q31-32 34-32M51-8V-19" fill="none" stroke="#e4ffb6" stroke-linecap="round" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="128" height="128" fill="url(#field)"/>
+  <g transform="translate(64 64) rotate(-40)">
+    <path d="M-52-42H70M-29-50H87M-83 42H52M-67 50H30" stroke="#49e0a1" opacity=".3" stroke-width="2"/>
+    <rect x="-64" y="-8" width="128" height="16" rx="4" fill="url(#bar)"/>
+    <path d="M-26 0H26" fill="none" stroke="#17685d" stroke-width="15" stroke-dasharray="1.7 3" opacity=".48"/>
+    <use href="#end"/><use href="#end" transform="scale(-1 1)"/>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="twilight" x2="0" y2="1"><stop stop-color="#3c226e"/><stop offset=".39" stop-color="#965bc6"/><stop offset=".65" stop-color="#ff9c9e"/><stop offset="1" stop-color="#783696"/></linearGradient>
+    <linearGradient id="wing" x2="0" y2="1"><stop stop-color="#fffceb"/><stop offset="1" stop-color="#f5a9c0"/></linearGradient>
+    <g id="swan">
+      <path d="M22 83C61 85 59 79 42 63C21 44 49 25 57 46" stroke="#fffbea" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M56 49L64 52 61 42Z" fill="#ffb346"/>
+      <circle cx="55" cy="43" r="2" fill="#311631"/>
+      <path d="M5 69C22 83 37 60 56 82Q59 86 56 90C32 96 18 90 5 69" fill="#fffbea"/>
+      <path d="M11 66Q20 85 46 84C33 64 23 75 11 66" fill="url(#wing)"/>
+    </g>
+    <path id="spark" d="M0-7Q0-1 5 0Q0 1 0 7Q0 1-5 0Q0-1 0-7" fill="#fff8cd"/>
+  </defs>
+  <rect width="128" height="128" fill="url(#twilight)"/>
+  <circle cx="64" cy="31" r="21" fill="#ffe9a5" opacity=".18"/>
+  <circle cx="64" cy="31" r="14" fill="#fff0b4"/>
+  <use href="#spark" x="24" y="33"/><use href="#spark" x="99" y="21"/>
+  <circle cx="38" cy="18" r="1.8" fill="#fff9d2"/><circle cx="108" cy="42" r="1.8" fill="#fff9d2"/>
+  <path d="M0 53Q50 91 128 49V128H0Z" fill="#592a86" opacity=".46"/>
+  <path d="M0 76H128V128H0Z" fill="#482482" opacity=".5"/>
+  <use href="#swan"/><use href="#swan" transform="translate(128 0) scale(-1 1)"/>
+  <path d="M23 97H50M78 97H105M48 103H80M55 110H73M61 116H67" fill="none" stroke="#ffbcba" stroke-width="3" stroke-linecap="round"/>
+</svg>
