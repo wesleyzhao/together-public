@@ -331,6 +331,7 @@ export function openSocial(
     let received = false
     if (result.connected) {
       const spaces: Contribution[] = []
+      const skippedSpaces: string[] = []
       const photos: Operation[] = []
       const known = new Set(data.events.map((e) => e.id))
       for (const { id, value } of result.entries) {
@@ -340,6 +341,7 @@ export function openSocial(
           if (event.kind === 'space') {
             const entry = contribution(id, event)
             if (entry) spaces.push(entry)
+            else skippedSpaces.push(id)
             continue
           }
           const photo = { ...event, id }
@@ -361,7 +363,7 @@ export function openSocial(
         })
       }
       sent = new Set(entries.map((entry) => entry.id))
-      if (journal) await journalWrite(journal.accept(spaces, sent))
+      if (journal) await journalWrite(journal.accept(spaces, sent, skippedSpaces))
       if (current !== generation) return
       for (const event of photos) {
         const postId = knownPosts.get(event.postId)

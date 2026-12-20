@@ -12,7 +12,7 @@ test('several changes in one day survive transport, duplicate delivery and offli
   catalog.push({
     ...apps[0],
     id: space,
-    post: { keep: 'all', valid: (text) => JSON.parse(text).version === 1 },
+    post: { keep: 'all', validate: (text) => (JSON.parse(text).version === 1 ? true : 'unsupported') },
   })
   t.after(() => {
     catalog.pop()
@@ -39,6 +39,26 @@ test('several changes in one day survive transport, duplicate delivery and offli
   await assert.rejects(left.post({ ...first, id: 'd'.repeat(64), text: 'invalid JSON' }))
   await assert.rejects(left.post(change('d', '花'.repeat(6000), 'schedule')))
   await assert.rejects(left.post(change('e', '\\'.repeat(5000), 'schedule')))
+  const large = change('e', '花'.repeat(6000), 'schedule')
+  const future = { ...first, id: 'f'.repeat(64), text: JSON.stringify({ version: 2 }) }
+  const stored = practiceJournal()
+  await stored.change(() => ({
+    entries: [first, large, future],
+    pending: [first.id, large.id, future.id],
+  }))
+  const downgraded = openJournal(stored)
+  await downgraded.load()
+  assert.equal(downgraded.deferred(), 2)
+  assert.deepEqual(
+    downgraded.outbox().map((row) => row.id),
+    [first.id],
+  )
+  await downgraded.accept([], new Set([first.id, large.id, future.id]))
+  assert.deepEqual(await stored.read(), {
+    entries: [first, large, future],
+    pending: [large.id, future.id],
+  })
+
   const wire = left.outbox()
   assert.equal(wire.length, 3)
   const restarted = openJournal(origin)

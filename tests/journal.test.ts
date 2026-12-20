@@ -400,3 +400,48 @@ test('offline history deduplicates old revisions only after a successful commit'
   await journal.load()
   assert.deepEqual(journal.knownIds(), [latest.id])
 })
+
+test('a future question edition stays intact and cannot be overwritten by an older build', async () => {
+  const future = { ...base, promptVersion: 3 } as unknown as Contribution
+  const db = device({ entries: [future], pending: [future.id] })
+  const journal = openJournal(db)
+  await journal.load()
+  assert.equal(journal.ready(), true)
+  await assert.rejects(journal.post({ ...base, id: 'b'.repeat(64) }))
+  const set = { ...base, id: 'b'.repeat(64), space: 'workout' } as const
+  await journal.post(set)
+  assert.deepEqual(
+    journal.outbox().map((wire) => wire.id),
+    [set.id],
+  )
+  await journal.accept([], new Set([set.id]))
+  assert.deepEqual((await db.read()).pending, [future.id])
+  assert.deepEqual(
+    (await db.read()).entries.find((e) => e.id === future.id),
+    future,
+  )
+  const damaged = openJournal(device({ entries: [{ ...base, text: '' }], pending: [] }))
+  await damaged.load()
+  assert.equal(damaged.ready(), false)
+})
+
+test('unknown cloud posts do not cross the bridge on every poll and are retried after reload', async () => {
+  const requests: number[] = []
+  const bridge: SyncBridge = {
+    async invite() {},
+    async sync({ knownSpaces }) {
+      const unknown = { id: base.id, value: JSON.stringify({ ...base, kind: 'space', space: 'future' }) }
+      const entries = knownSpaces?.includes(base.id) ? [] : [unknown]
+      requests.push(entries.length)
+      return { connected: true, entries }
+    },
+  }
+  const db = device()
+  const store = await phone(db, bridge)
+  await store.sync()
+  await store.sync()
+  await store.loadSpaces()
+  await store.sync()
+  assert.deepEqual(requests, [1, 0, 1])
+  assert.deepEqual(await db.read(), { entries: [], pending: [] })
+})

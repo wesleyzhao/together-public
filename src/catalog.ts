@@ -9,7 +9,7 @@ export type App<Id extends string> = {
   art: string
   View: ComponentType<SpaceProps>
   defaultIncluded: boolean
-  post?: { keep: 'first' | 'latest' | 'all'; valid: (text: string) => boolean }
+  post?: { keep: 'first' | 'latest' | 'all'; validate: (text: string) => boolean | 'unsupported' }
   forgetLocal?: (albumId: string) => void | Promise<void>
 }
 
@@ -36,7 +36,7 @@ export const apps = catalog([
     defaultIncluded: true,
     post: {
       keep: 'first',
-      valid: (text) =>
+      validate: (text) =>
         text.length <= 15000 && /^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(text),
     },
   },
@@ -47,7 +47,7 @@ export const apps = catalog([
     art: '/apps/connect.svg',
     View: lazy(() => import('./connect/Connect')),
     defaultIncluded: true,
-    post: { keep: 'first', valid: (text) => text.length <= 800 },
+    post: { keep: 'first', validate: (text) => text.length <= 800 },
   },
   {
     id: 'workout',
@@ -56,7 +56,7 @@ export const apps = catalog([
     art: '/apps/workout.svg',
     View: lazy(() => import('./workout/Workouts')),
     defaultIncluded: true,
-    post: { keep: 'latest', valid: (text) => text.length <= 300 },
+    post: { keep: 'latest', validate: (text) => text.length <= 300 },
     forgetLocal: forgetWorkouts,
   },
 ])

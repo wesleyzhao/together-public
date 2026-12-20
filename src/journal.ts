@@ -48,19 +48,21 @@ const validID = (id: string) => typeof id === 'string' && /^[a-f0-9]{64}$/.test(
 function checked(log: Log = empty()) {
   if (!Array.isArray(log.entries) || !Array.isArray(log.pending)) throw new Error('Unreadable data')
   const ids = new Set<string>()
+  const queued = new Set(log.pending)
   const unavailable = new Set<string>()
   const active = empty()
   const deferred = empty()
   for (const entry of log.entries) {
     if (!validID(entry.id) || ids.has(entry.id)) throw new Error('Unreadable post ID')
     ids.add(entry.id)
-    if (isAppId(entry.space) && !apps.some((app) => app.id === entry.space)) {
+    const result = validate(entry)
+    if (!result) throw new Error('Unreadable post')
+    const clean = fields(entry.id, entry)
+    if (result === 'unsupported' || (queued.has(entry.id) && !fitsWire(clean))) {
       unavailable.add(entry.id)
       deferred.entries.push(entry)
       continue
     }
-    const clean = contribution(entry.id, entry)
-    if (!clean) throw new Error('Unreadable post')
     active.entries.push(clean)
   }
   for (const id of log.pending) {
@@ -76,7 +78,16 @@ function wire({ id, space, day, text, author, at, promptVersion }: Contribution)
   return { id, value: JSON.stringify({ kind: 'space', space, day, text, author, at, promptVersion }) }
 }
 
-function valid(e: Contribution) {
+function fitsWire(entry: Contribution) {
+  return new TextEncoder().encode(wire(entry).value).length <= 16_384
+}
+
+// Only explicitly unsupported schemas are deferred. Corruption in a known
+// schema still stops writes so a broken journal cannot be silently replaced.
+function validate(e: Contribution): boolean | 'unsupported' {
+  if (!isAppId(e.space)) return false
+  const app = apps.find((item) => item.id === e.space)
+  if (!app) return 'unsupported'
   if (
     !validID(e.id) ||
     (e.author !== 0 && e.author !== 1) ||
@@ -86,15 +97,17 @@ function valid(e: Contribution) {
     typeof e.day !== 'string' ||
     !/^\d{4}-\d{2}-\d{2}$/.test(e.day) ||
     localDay(new Date(e.day + 'T12:00:00')) !== e.day ||
-    (e.promptVersion !== undefined && (e.space !== 'connect' || e.promptVersion !== 2)) ||
     typeof e.text !== 'string' ||
     !e.text.trim()
   )
     return false
-  const rules = policy(e.space)
-  if (!rules) return false
+  if (e.promptVersion !== undefined) {
+    if (e.space !== 'connect' || !Number.isSafeInteger(e.promptVersion) || e.promptVersion < 2)
+      return false
+    if (e.promptVersion > 2) return 'unsupported'
+  }
   try {
-    return rules.valid(e.text)
+    return app.post?.validate(e.text) ?? false
   } catch {
     // A structured app payload that cannot be decoded must not end a sync.
     return false
@@ -164,11 +177,11 @@ export function openJournal(storage: ReturnType<typeof journalStorage>) {
     }
     return [...known]
   }
-  async function change(edit: (active: Log, absent: Set<string>) => Log) {
+  async function change(edit: (saved: ReturnType<typeof checked>) => Log) {
     let next!: ReturnType<typeof checked>
     await storage.change((saved) => {
       next = checked(saved)
-      next.active = edit(next.active, next.unavailable)
+      next.active = edit(next)
       if (!next.unavailable.size) return next.active
       return {
         entries: [...next.active.entries, ...next.deferred.entries],
@@ -190,16 +203,18 @@ export function openJournal(storage: ReturnType<typeof journalStorage>) {
     }
   }
   async function post(entry: Contribution) {
-    if (!ready || !valid(entry)) throw new Error('Couldn’t save this post. Try again.')
+    if (!ready || validate(entry) !== true) throw new Error('Couldn’t save this post. Try again.')
     if (entry.day !== localDay(new Date())) throw new Error('The day changed. Reopen this space.')
-    await change((current, absent) => {
-      if (absent.has(entry.id) || current.entries.some((e) => e.id === entry.id))
+    await change(({ active: current, unavailable, deferred }) => {
+      if (unavailable.has(entry.id) || current.entries.some((e) => e.id === entry.id))
         throw new Error('Duplicate post ID')
-      const prior = current.entries.find((e) => slot(e) === slot(entry))
+      const target = slot(entry)
+      if (deferred.entries.some((e) => e.space === entry.space && slot(e) === target))
+        throw new Error('A saved post needs another version of this app.')
+      const prior = current.entries.find((e) => slot(e) === target)
       if (prior && policy(entry.space)?.keep !== 'latest') throw new Error('Already posted today.')
       if (prior && prior.at >= entry.at) entry = { ...entry, at: prior.at + 1 }
-      if (entry.at >= 8.64e15 || new TextEncoder().encode(wire(entry).value).length > 16_384)
-        throw new Error('This post cannot be synced.')
+      if (entry.at >= 8.64e15 || !fitsWire(entry)) throw new Error('This post cannot be synced.')
       const entries = reconcile([...current.entries, entry])
       const queued = new Set([...current.pending, entry.id])
       return { entries, pending: entries.filter((e) => queued.has(e.id)).map((e) => e.id) }
@@ -211,16 +226,19 @@ export function openJournal(storage: ReturnType<typeof journalStorage>) {
     const pending = new Set(log.pending)
     return log.entries.filter((entry) => pending.has(entry.id)).map(wire)
   }
-  async function accept(incoming: Contribution[], sent: Set<string>) {
+  async function accept(incoming: Contribution[], sent: Set<string>, skipped: string[] = []) {
+    if (!ready) return
+    // Unknown modules will be reconsidered on a fresh load or upgrade.
+    for (const id of skipped) if (validID(id)) processed.add(id)
     const { active: log, unavailable } = state
-    if (!ready || (!incoming.length && !log.pending.some((id) => sent.has(id)))) return
+    if (!incoming.length && !log.pending.some((id) => sent.has(id))) return
     const fresh = merge(log, incoming, unavailable)
     if (
       fresh.length !== log.entries.length ||
       fresh.some((entry, i) => entry !== log.entries[i]) ||
       log.pending.some((id) => sent.has(id))
     ) {
-      await change((current, absent) => {
+      await change(({ active: current, unavailable: absent }) => {
         const entries = merge(current, incoming, absent)
         const pending = new Set(current.pending)
         return {
@@ -230,7 +248,7 @@ export function openJournal(storage: ReturnType<typeof journalStorage>) {
       })
     }
     for (const entry of incoming) {
-      if (valid(entry)) processed.add(entry.id)
+      if (validate(entry) === true) processed.add(entry.id)
     }
   }
   return {
@@ -243,7 +261,7 @@ export function openJournal(storage: ReturnType<typeof journalStorage>) {
     error: () =>
       error ||
       (state.unavailable.size
-        ? 'Some posts need a different version of Together. They remain on this device.'
+        ? 'Some posts cannot sync in this version of Together. They remain on this device.'
         : ''),
     entries: () => state.active.entries,
     pending: () => state.active.pending.length,
@@ -251,9 +269,9 @@ export function openJournal(storage: ReturnType<typeof journalStorage>) {
   }
 }
 
-export function contribution(id: string, event: Contribution) {
+function fields(id: string, event: Contribution) {
   const { space, author, day, at, text, promptVersion } = event
-  const entry = {
+  return {
     id,
     space,
     author,
@@ -262,5 +280,9 @@ export function contribution(id: string, event: Contribution) {
     text,
     ...(promptVersion !== undefined && { promptVersion }),
   }
-  if (valid(entry)) return entry
+}
+
+export function contribution(id: string, event: Contribution) {
+  const entry = fields(id, event)
+  if (validate(entry) === true) return entry
 }

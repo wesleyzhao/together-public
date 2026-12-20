@@ -31,7 +31,7 @@ The module defines how offline edits converge, including duplicate actions and s
 
 ### Compatibility and recovery
 
-- Keep the envelope stable. A complete JSON record, including escaped text, must fit in 16 KiB of UTF-8. Reject unsupported payload versions and unexpected fields in the module validator.
+- Keep the envelope stable. A complete JSON record, including escaped text, must fit in 16 KiB of UTF-8. In `post.validate`, return `true` for a supported payload, `false` for invalid data and `'unsupported'` for a recognized future schema. Unexpected fields in a known version are invalid. Unknown versions and oversized pending records stay on the device while other records sync.
 - Keep reading older payloads and question editions. Shared events are immutable. Never repurpose an app ID. If a local journal contains an unavailable app, its entries and pending IDs stay on the device. A compatible build is needed to resume them.
 - The host remounts each app for a different album or profile and isolates rendering errors. Use a day key inside a module for drafts that expire at midnight. Handle asynchronous save failures in the module itself.
 - Test two independent clients, lost acknowledgements, duplicate delivery, new and old app versions, app switches, changing time zones, practice and disconnect. Inspect the local queue before and after recovery. Test a signed build with two iCloud accounts before relying on live sharing.
