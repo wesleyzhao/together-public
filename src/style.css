@@ -715,6 +715,14 @@ hr {
   z-index: 9;
   white-space: nowrap;
 }
+.profile-saving {
+  animation: show-saving 150ms 200ms backwards;
+}
+@keyframes show-saving {
+  from {
+    opacity: 0;
+  }
+}
 .banner,
 .again {
   display: flex;
