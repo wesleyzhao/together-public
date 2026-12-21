@@ -176,24 +176,23 @@ private actor AlbumCloud {
         UserDefaults.standard.removeObject(forKey: bindingKey(name))
     }
 
-    private func bind(_ name: String, account: CKRecord.ID, room: Room) throws {
+    private func bind(_ name: String, account: CKRecord.ID, room: Room, accepted: Bool) throws {
         guard name.hasPrefix(zonePrefix) else { return }
         func fingerprint(_ id: String) -> String {
             Data(SHA256.hash(data: Data((name + ":" + id).utf8))).base64EncodedString()
         }
         let key = bindingKey(name)
-        let stored = UserDefaults.standard.dictionary(forKey: key)
-        guard let saved = (stored ?? [:]) as? [String: String],
-              let participant = room.partner, !participant.participantID.isEmpty else {
+        let stored = UserDefaults.standard.object(forKey: key) ?? [String: String]()
+        let participant = accepted ? room.partner?.participantID : nil
+        let partner = accepted ? room.partnerRecordName : nil
+        guard let saved = stored as? [String: String],
+              let pair = nextAlbumBinding(saved, account: fingerprint(account.recordName),
+                                          owner: fingerprint(room.share.recordID.zoneID.ownerName),
+                                          accepted: accepted,
+                                          participant: participant.flatMap { $0.isEmpty ? nil : fingerprint($0) },
+                                          partner: partner.map(fingerprint)) else {
             throw SharingError.differentPair
         }
-        var pair = ["account": fingerprint(account.recordName),
-                    "owner": fingerprint(room.share.recordID.zoneID.ownerName),
-                    "participant": fingerprint(participant.participantID)]
-        // CloudKit can omit userRecordID. Still enforce its share-specific
-        // participant identifier, and keep a previously established account ID.
-        pair["partner"] = room.partnerRecordName.map(fingerprint) ?? saved["partner"]
-        for (field, value) in saved where pair[field] != value { throw SharingError.differentPair }
         if pair != saved { UserDefaults.standard.set(pair, forKey: key) }
     }
 
@@ -273,14 +272,14 @@ private actor AlbumCloud {
             return .local
         }
         guard room.hasOnePrivateEditor else { throw SharingError.wrongPermissions }
-        // Sending an invitation reserves the room, but only an accepted share
-        // should receive the posts queued on this iPhone.
-        guard room.peers.first?.acceptanceStatus == .accepted else {
-            if attempt == revision { snapshot = nil }
+        guard attempt == revision else { throw SharingError.interrupted }
+        let accepted = room.peers.first?.acceptanceStatus == .accepted
+        try bind(name, account: account, room: room, accepted: accepted)
+        // Pin the sender even while every post must stay on this iPhone.
+        guard accepted else {
+            snapshot = nil
             return .waiting
         }
-        guard attempt == revision else { throw SharingError.interrupted }
-        try bind(name, account: account, room: room)
         let zone = room.share.recordID.zoneID
         let tag = room.share.recordChangeTag
         var state = Snapshot(account: account, zone: zone, shareTag: tag)

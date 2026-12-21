@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { useEffect, useRef, useState } from 'react'
 import { App as NativeApp } from '@capacitor/app'
 import { LoaderCircle, LockKeyhole, FileUp } from 'lucide-react'
+import { startClock } from './clock'
 import {
   cachedLibrary,
   forgetLibrary,
@@ -20,7 +21,7 @@ import { apps } from './catalog'
 import { forgetAppLayout } from './appLayout'
 import { forgetSocial, resetBinding } from './social'
 import { combineAlbums, type Source } from './collection'
-import { Brand } from './ui'
+import { Brand, Modal } from './ui'
 import { App } from './App'
 import '@fontsource/grand-hotel/latin-400.css'
 import './style.css'
@@ -47,11 +48,37 @@ function Root() {
   const latest = useRef<Library | undefined>(undefined)
   const working = useRef(false)
   const temporary = useRef(false)
-  function update(value: Library) {
+  const [profileSave, setProfileSave] = useState<'saving' | 'failed'>()
+  const profileWrite = useRef<Promise<void> | undefined>(undefined)
+  function showLibrary(value: Library) {
     latest.current = value
     setLibrary(value)
+  }
+  function update(value: Library) {
+    showLibrary(value)
     if (temporary.current) return
     storeLibrary(value).catch(() => setError('Free up space to keep your album on this device.'))
+  }
+  function updateProfile({ viewer, names, avatar }: Library) {
+    const current = latest.current
+    if (!current || profileWrite.current) return
+    const next = { ...current, viewer, names, avatar }
+    if (temporary.current || (current.viewer === viewer && current.names === names)) {
+      update(next)
+      return
+    }
+    // A reload as soon as the new profile appears must restore the same person.
+    // Finish the transaction before enabling posts or showing their answers.
+    setProfileSave('saving')
+    profileWrite.current = storeLibrary(next)
+      .then(() => {
+        showLibrary(next)
+        setProfileSave(undefined)
+      })
+      .catch(() => setProfileSave('failed'))
+      .finally(() => {
+        profileWrite.current = undefined
+      })
   }
   function replaceSources(sources: Source[], updated?: number) {
     const current = latest.current
@@ -67,6 +94,8 @@ function Root() {
     setPending('Adding album…')
     try {
       const source = await additionalSource(link, current.sources)
+      // A background source update must build on the last committed profile.
+      if (profileWrite.current) await profileWrite.current
       if (latest.current?.album.id === current.album.id) replaceSources([...current.sources, source])
     } finally {
       working.current = false
@@ -87,6 +116,7 @@ function Root() {
     setPending('Refreshing…')
     try {
       const { sources, error } = await refreshSources(current.sources, force)
+      if (profileWrite.current) await profileWrite.current
       if (latest.current?.album.id === current.album.id) {
         const next = replaceSources(sources, error ? undefined : Date.now())
         setError(error)
@@ -142,29 +172,18 @@ function Root() {
       }
     }
     void boot()
-    const resume = () => {
-      if (document.hidden) return
-      const current = latest.current
-      setNow(Date.now())
-      if (!practicing.current && current && Date.now() - current.updated >= 1_800_000) void refresh()
-    }
+    const { resume, stop } = startClock(
+      (now) => {
+        const current = latest.current
+        setNow(now)
+        if (!practicing.current && current && now - current.updated >= 1_800_000) void refresh()
+      },
+      () => document.hidden,
+    )
     document.addEventListener('visibilitychange', resume)
-    let timer: number
-    function schedule() {
-      const next = new Date()
-      next.setHours(4 * (Math.floor(next.getHours() / 4) + 1), 0, 0, 0)
-      timer = window.setTimeout(
-        () => {
-          resume()
-          schedule()
-        },
-        Math.max(100, next.getTime() - Date.now()),
-      )
-    }
-    schedule()
     const listener = native ? NativeApp.addListener('resume', resume) : undefined
     return () => {
-      window.clearTimeout(timer)
+      stop()
       document.removeEventListener('visibilitychange', resume)
       void listener?.then((h) => h.remove())
     }
@@ -255,28 +274,49 @@ function Root() {
     )
   if (library && !setup)
     return (
-      <App
-        key={library.album.id}
-        togglePractice={togglePractice}
-        connect={() => {
-          window.scrollTo(0, 0)
-          setSetup(true)
-        }}
-        library={library}
-        update={update}
-        now={now}
-        refresh={async () => {
-          await refresh(true)
-        }}
-        refreshFeed={() => refresh(false)}
-        addAlbum={addAlbum}
-        removeAlbum={removeAlbum}
-        refreshing={!!pending}
-        disconnect={disconnect}
-        error={error}
-        storageNotice={storageNotice}
-        dismiss={() => setError('')}
-      />
+      <>
+        <div inert={profileSave === 'saving'}>
+          <App
+            key={library.album.id}
+            togglePractice={togglePractice}
+            connect={() => {
+              window.scrollTo(0, 0)
+              setSetup(true)
+            }}
+            library={library}
+            update={updateProfile}
+            now={now}
+            refresh={async () => {
+              await refresh(true)
+            }}
+            refreshFeed={() => refresh(false)}
+            addAlbum={addAlbum}
+            removeAlbum={removeAlbum}
+            refreshing={!!pending}
+            disconnect={disconnect}
+            error={error}
+            storageNotice={storageNotice}
+            dismiss={() => setError('')}
+          />
+        </div>
+        {profileSave === 'saving' && (
+          <div className="toast profile-saving" role="status">
+            Saving profile…
+          </div>
+        )}
+        {profileSave === 'failed' && (
+          <Modal title="Couldn’t save profile" close={() => setProfileSave(undefined)}>
+            <div className="form-body">
+              <p role="alert">
+                Your previous profile is still active. Check your device storage and try again.
+              </p>
+              <button className="primary" onClick={() => setProfileSave(undefined)}>
+                OK
+              </button>
+            </div>
+          </Modal>
+        )}
+      </>
     )
   return (
     <main className="welcome">

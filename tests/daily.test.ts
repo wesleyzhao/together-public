@@ -40,3 +40,15 @@ test('photo preview frames the center of landscape, tall and portrait shots with
   assert.deepEqual(crop(300, 800), { x: 0, y: 200, w: 300, h: 400 })
   assert.deepEqual(crop(300, 400), { x: 0, y: 0, w: 300, h: 400 })
 })
+
+test('a repeated photo from one profile never completes a pair by itself', () => {
+  const first = shot(day, 1)
+  const nextDay = '2026-01-02'
+  const entries = [first, shot(nextDay, 0), first]
+  assert.deepEqual(dailyPairs(entries, nextDay).history, [])
+  const second = shot(day, 0)
+  const pairs = dailyPairs([...entries, second], nextDay)
+  assert.deepEqual(pairs.history, [[day, [second, first]]])
+  assert.equal(pairs.today[0], entries[1])
+  assert.equal(pairs.today[1], undefined)
+})

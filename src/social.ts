@@ -316,7 +316,7 @@ export function openSocial(
     const ready = new Set(outbox().map((event) => event.id))
     const entries = pending.flatMap((event, i) => (ready.has(event.id) ? [wire(event, hashes[i]!)] : []))
     if (journal) entries.push(...journal.outbox())
-    const knownSpaces = journal?.entries().map((e) => e.id)
+    const knownSpaces = journal?.knownIds()
     const result = await cloud.sync({ room: room!, entries, knownSpaces })
     if (current !== generation) return
     if (
@@ -331,6 +331,7 @@ export function openSocial(
     let received = false
     if (result.connected) {
       const spaces: Contribution[] = []
+      const skippedSpaces: string[] = []
       const photos: Operation[] = []
       const known = new Set(data.events.map((e) => e.id))
       for (const { id, value } of result.entries) {
@@ -340,6 +341,7 @@ export function openSocial(
           if (event.kind === 'space') {
             const entry = contribution(id, event)
             if (entry) spaces.push(entry)
+            else skippedSpaces.push(id)
             continue
           }
           const photo = { ...event, id }
@@ -361,7 +363,7 @@ export function openSocial(
         })
       }
       sent = new Set(entries.map((entry) => entry.id))
-      if (journal) await journalWrite(journal.accept(spaces, sent))
+      if (journal) await journalWrite(journal.accept(spaces, sent, skippedSpaces))
       if (current !== generation) return
       for (const event of photos) {
         const postId = knownPosts.get(event.postId)
@@ -439,10 +441,12 @@ export function openSocial(
     const seen = (id: string) => data.seen[viewer].includes(id)
     const newest = feed.activity.find((event) => event.author !== viewer)?.at ?? 0
     const unread = newest > (data.activityReadAt?.[viewer] ?? 0)
-    const pendingPosts = journal?.pending() ?? 0
+    const deferredPosts = journal?.deferred() ?? 0
+    const pendingPosts = (journal?.pending() ?? 0) + deferredPosts
     return {
       unread,
       pendingPosts,
+      deferredPosts,
       pending: data.pending.length + pendingPosts,
       paused: data.pending.length - outbox().length,
       markActivityRead() {
@@ -608,7 +612,7 @@ export function useSocial(
   )
   const version = useSyncExternalStore(store.subscribe, store.snapshot)
   const social = useMemo(() => store.view(viewer), [store, viewer, version])
-  const pending = cloud && !social.unsaved ? social.pending - social.paused : 0
+  const pending = cloud && !social.unsaved ? social.pending - social.paused - social.deferredPosts : 0
   const photoIndex = store.photoIndex()
 
   useLayoutEffect(() => {

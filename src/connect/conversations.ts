@@ -1,3 +1,5 @@
+import { pairsByDay } from '../pairs'
+import { secondEdition } from './edition'
 import { cards, type Card } from './cards'
 
 // Day keys are local calendar dates. UTC arithmetic keeps the rotation independent
@@ -212,7 +214,6 @@ const deck = [
   ],
 ] as const
 
-const secondEdition = '2026-12-21'
 export type Version = 1 | 2
 const editionOn = (day: string) => (day < secondEdition ? 1 : 2)
 
@@ -229,30 +230,27 @@ type Answer = { space: string; day: string; author: 0 | 1; text: string; promptV
 export type Pair = [string, string]
 export type Versions = [Version, Version]
 
+// Older clients never sent an edition, even for dates after the cutover.
+const versionOf = (answer: Answer): Version => answer.promptVersion ?? 1
+
+function completed(first: Answer, second: Answer) {
+  const answers: Pair = [first.text, second.text]
+  const versions: Versions = [versionOf(first), versionOf(second)]
+  return { answers, versions }
+}
+
 export function conversations(entries: readonly Answer[], today: string, viewer: 0 | 1) {
-  const replies = new Map<string, { answers: Pair; versions: Versions }>()
-  for (const entry of entries) {
-    if (entry.space !== 'connect' || entry.day > today) continue
-    const pair = replies.get(entry.day) ?? { answers: ['', ''], versions: [1, 1] }
-    pair.answers[entry.author] = entry.text
-    // Older clients never sent an edition, even for dates after the cutover.
-    pair.versions[entry.author] = entry.promptVersion ?? 1
-    replies.set(entry.day, pair)
-  }
-  const current = replies.get(today)
-  const own = current?.answers[viewer]
-  const other = viewer === 0 ? 1 : 0
-  const partner = current?.answers[other]
-  const version = current ? current.versions[own ? viewer : other] : editionOn(today)
+  const { today: slots, history } = pairsByDay(entries, 'connect', today)
+  const own = slots[viewer]
+  const partner = slots[viewer === 0 ? 1 : 0]
+  const reference = own ?? partner
+  const pair = slots[0] && slots[1] ? completed(slots[0], slots[1]) : undefined
   return {
-    version,
-    own,
+    version: reference ? versionOf(reference) : editionOn(today),
+    own: own?.text ?? (partner ? '' : undefined),
     partnerReady: !!partner,
-    together: own && partner ? current?.answers : undefined,
-    mixed:
-      own && partner && current?.versions[0] !== current?.versions[1] ? current?.versions : undefined,
-    history: [...replies]
-      .filter(([day, { answers }]) => day < today && answers[0] && answers[1])
-      .sort(([a], [b]) => b.localeCompare(a)),
+    together: pair?.answers,
+    mixed: pair && pair.versions[0] !== pair.versions[1] ? pair.versions : undefined,
+    history: history.map(([date, [first, second]]) => [date, completed(first, second)] as const),
   }
 }

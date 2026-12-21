@@ -98,3 +98,30 @@ test('a reply from an older phone keeps its question after the new edition start
     assert.deepEqual(later.history, [[day, { answers: today.together, versions: [2, 1] }]])
   }
 })
+
+test('a pending answer can supply its edition without exposing its text across midnight', () => {
+  const date = '2026-12-21'
+  const next = '2026-12-22'
+  const pending = { ...theirs, day: date, promptVersion: 2 } as const
+  const mineLater = { ...mine, day: next }
+  const unrelated = { ...mine, day: date, space: 'daily' }
+  const entries = [unrelated, pending, mineLater]
+  const before = conversations(entries, date, 0)
+  assert.equal(before.version, 2)
+  assert.equal(before.partnerReady, true)
+  assert.equal(before.own, '')
+  assert.equal(before.together, undefined)
+  assert.ok(!JSON.stringify(before).includes(pending.text))
+  const after = conversations(entries, next, 0)
+  assert.equal(after.version, 1)
+  assert.equal(after.partnerReady, false)
+  assert.ok(!JSON.stringify(after).includes(pending.text))
+
+  // A late sync completes yesterday without changing today's question or answer.
+  const arrived = { ...mine, day: date, text: 'Yesterday', promptVersion: 2 } as const
+  const paired = conversations([arrived, ...entries], next, 0)
+  assert.deepEqual(paired.history, [[date, { answers: [arrived.text, pending.text], versions: [2, 2] }]])
+  assert.equal(paired.own, mineLater.text)
+  assert.equal(paired.version, 1)
+  assert.equal(paired.together, undefined)
+})

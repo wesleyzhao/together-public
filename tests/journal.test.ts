@@ -288,3 +288,160 @@ test('independent offline answers converge by timestamp, updates from either ord
   assert.deepEqual(j.entries(), [base])
   assert.equal(j.pending(), 0)
 })
+
+test('an older cache can recover an edition without changing the answer or sending it back', async () => {
+  const old = { ...base, day: '2026-12-21' }
+  const db = device({ entries: [old], pending: [] })
+  const attempts: string[][] = []
+  const phoneWithCache = await phone(db, {
+    async invite() {},
+    async sync({ knownSpaces, entries }) {
+      assert.deepEqual(entries, [])
+      attempts.push(knownSpaces ?? [])
+      const record = { id: old.id, value: JSON.stringify({ ...old, kind: 'space', promptVersion: 2 }) }
+      return { connected: true, entries: knownSpaces?.includes(old.id) ? [] : [record] }
+    },
+  })
+  await phoneWithCache.sync()
+  await phoneWithCache.sync()
+  assert.deepEqual(attempts, [[], [old.id]])
+  const restored = openJournal(db)
+  await restored.load()
+  assert.deepEqual(restored.entries(), [{ ...old, promptVersion: 2 }])
+  assert.deepEqual(restored.knownIds(), [old.id])
+  assert.deepEqual(restored.outbox(), [])
+})
+
+test('edition repair requires identical synced content and never rewrites a pending retry', async () => {
+  const original = { ...base, day: '2026-12-21' }
+  const repaired = { ...original, promptVersion: 2 } as const
+  for (const other of [
+    { ...repaired, author: 1 as const },
+    { ...repaired, at: 1111 },
+    { ...repaired, day: '2026-12-22' },
+    { ...repaired, text: 'another question' },
+  ]) {
+    const journal = openJournal(device({ entries: [original], pending: [] }))
+    await journal.load()
+    await journal.accept([other], new Set())
+    assert.deepEqual(journal.entries(), [original])
+  }
+  const journal = openJournal(device({ entries: [original], pending: [original.id] }))
+  await journal.load()
+  const before = journal.outbox()
+  await journal.accept([repaired], new Set())
+  assert.deepEqual(journal.outbox(), before)
+  assert.deepEqual(journal.entries(), [original])
+})
+
+test('unsupported modules keep their local queue without blocking or leaking to other apps', async () => {
+  const unseen = { ...base, id: 'c'.repeat(64), space: 'new-module', text: 'Unrecognized', version: 8 }
+  const db = device({ entries: [unseen as unknown as Contribution], pending: [unseen.id] })
+  const bridge: SyncBridge = {
+    async invite() {},
+    async sync({ entries }) {
+      assert.equal(entries.length, 1)
+      assert.equal(JSON.parse(entries[0].value).space, 'connect')
+      assert.doesNotMatch(JSON.stringify(entries), /Unrecognized/)
+      return { connected: true, entries: [] }
+    },
+  }
+  const store = await phone(db, bridge)
+  assert.equal(store.view(0).spacesReady, true)
+  assert.equal(store.view(0).deferredPosts, 1)
+  assert.equal(store.view(0).pending, 1)
+  assert.deepEqual(store.view(0).entries, [])
+  await store.view(0).publish('connect', today, 'Current answer')
+  await store.sync()
+  const reloaded = await phone(db, bridge)
+  assert.equal(reloaded.view(0).entries.length, 1)
+  assert.equal(reloaded.view(0).pending, 1)
+  assert.equal(reloaded.pending(), 0)
+  const saved = await db.read()
+  assert.deepEqual(
+    saved.entries.find((entry) => entry.id === unseen.id),
+    unseen,
+  )
+  assert.deepEqual(saved.pending, [unseen.id])
+})
+
+test('a timestamp increment cannot make the next launch unreadable', async () => {
+  const post = { ...base, space: 'workout', at: 8.64e15 - 1 } as const
+  const db = device({ entries: [post], pending: [post.id] })
+  const journal = openJournal(db)
+  await journal.load()
+  await assert.rejects(journal.post({ ...post, id: 'b'.repeat(64) }))
+  await journal.load()
+  assert.ok(journal.ready())
+  assert.deepEqual(journal.entries(), [post])
+  assert.equal(journal.pending(), 1)
+})
+
+test('offline history deduplicates old revisions only after a successful commit', async () => {
+  const previous = { ...base, space: 'workout' } as const
+  const latest = { ...previous, id: 'c'.repeat(64), at: previous.at + 1 }
+  const db = device()
+  let blocked = true
+  const journal = openJournal({
+    read: db.read,
+    change: async (edit) => {
+      if (blocked) throw new Error('Storage full')
+      return db.change(edit)
+    },
+  })
+  await journal.load()
+  const batch = [previous, latest]
+  await assert.rejects(journal.accept(batch, new Set()))
+  assert.deepEqual(journal.knownIds(), [])
+  blocked = false
+  await journal.accept(batch, new Set())
+  assert.deepEqual(journal.entries(), [latest])
+  assert.deepEqual(new Set(journal.knownIds()), new Set(batch.map((entry) => entry.id)))
+  await journal.load()
+  assert.deepEqual(journal.knownIds(), [latest.id])
+})
+
+test('a future question edition stays intact and cannot be overwritten by an older build', async () => {
+  const future = { ...base, promptVersion: 3 } as unknown as Contribution
+  const db = device({ entries: [future], pending: [future.id] })
+  const journal = openJournal(db)
+  await journal.load()
+  assert.equal(journal.ready(), true)
+  await assert.rejects(journal.post({ ...base, id: 'b'.repeat(64) }))
+  const set = { ...base, id: 'b'.repeat(64), space: 'workout' } as const
+  await journal.post(set)
+  assert.deepEqual(
+    journal.outbox().map((wire) => wire.id),
+    [set.id],
+  )
+  await journal.accept([], new Set([set.id]))
+  assert.deepEqual((await db.read()).pending, [future.id])
+  assert.deepEqual(
+    (await db.read()).entries.find((e) => e.id === future.id),
+    future,
+  )
+  const damaged = openJournal(device({ entries: [{ ...base, text: '' }], pending: [] }))
+  await damaged.load()
+  assert.equal(damaged.ready(), false)
+})
+
+test('unknown cloud posts do not cross the bridge on every poll and are retried after reload', async () => {
+  const requests: number[] = []
+  const bridge: SyncBridge = {
+    async invite() {},
+    async sync({ knownSpaces }) {
+      const unknown = { id: base.id, value: JSON.stringify({ ...base, kind: 'space', space: 'future' }) }
+      const entries = knownSpaces?.includes(base.id) ? [] : [unknown]
+      requests.push(entries.length)
+      return { connected: true, entries }
+    },
+  }
+  const db = device()
+  const store = await phone(db, bridge)
+  await store.sync()
+  await store.sync()
+  await store.loadSpaces()
+  await store.sync()
+  assert.deepEqual(requests, [1, 0, 1])
+  assert.deepEqual(await db.read(), { entries: [], pending: [] })
+})

@@ -15,6 +15,10 @@ Use **Profile → Edit profile → Test iCloud sharing** on a signed iPhone, inc
 
 TestFlight uses the production container. The tester’s App Store account and the device’s iCloud login serve different purposes. Keep private beta access restricted. Avoid signing out of a primary iCloud account or installing a development build over TestFlight. For a development test use two provisioned installations with the same development container. Only a CloudKit-enabled simulator launched with `-TogetherCloudKitSimulator` can try the development path. CI simulators are unsigned.
 
+## Pending invitations
+
+Once a pending invitation is observed during a sync, the app remembers the iCloud account and zone owner on that device. Posts remain local until a partner accepts. Canceling and inviting again from the same account is possible. An accepted pairing also checks the partner identity. Disconnecting removes the local binding and unsent posts. Stopping a share may leave previous records in the cloud zone. Review the existing history before inviting anyone.
+
 ## What survives
 
 | Activity | Where to look | What to keep |
